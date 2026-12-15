@@ -1,0 +1,18 @@
+{
+  "name": "Puzzle Box: Adventures Edition",
+  "short_name": "Adventures",
+  "description": "Jigsaws on a walnut table: a journey of 33 stops around the world, from Poland to Komodo, with puzzles from 12 to 1,000 pieces.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2a1c15",
+  "theme_color": "#2a1c15",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
