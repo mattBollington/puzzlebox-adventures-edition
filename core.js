@@ -64,7 +64,7 @@ const fresh=()=>({xp:0,done:{},ach:{},stats:{pieces:0,puzzles:0,scenes:{}},saves
 let prof=fresh(), cur=null;  // cur = {key, scene, size, rot, from}
 function loadProf(d){ let p=d&&d.prof; if(!p){ try{ p=JSON.parse(localStorage.getItem(KEY)); }catch(_){} } const f=fresh(); if(p) prof={...f,...p,stats:{...f.stats,...p.stats},settings:{...f.settings,...p.settings}}; moved(); }
 // stops that were swapped for another place: anything finished or half done at the old one carries over to the new one
-const SWAPS={faro:'albufeira'};
+const SWAPS={faro:'albufeira',geger:'melasti'};
 function moved(){ for(const [a,b] of Object.entries(SWAPS)){ const to=k=>b+k.slice(a.length), mine=o=>Object.keys(o).filter(k=>k.startsWith(a+':'));
   for(const k of mine(prof.done)){ prof.done[to(k)]=Math.min(prof.done[k],prof.done[to(k)]??Infinity); delete prof.done[k]; }
   for(const k of mine(prof.saves)){ if(!prof.saves[to(k)]) prof.saves[to(k)]={...prof.saves[k],scene:b}; delete prof.saves[k]; }

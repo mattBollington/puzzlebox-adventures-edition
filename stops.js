@@ -138,10 +138,10 @@ const STOPS=[
     "Ubud gets its name from ubad, the Balinese word for medicine, because healing herbs grew here.",
     "Bali's farmers have shared water for their rice terraces since the 9th century, through a system called subak.",
     "Water temples are at the heart of it, and it became a UNESCO World Heritage Site in 2012."]},
-  {id:'geger',name:'Geger Beach',short:'Geger',at:[-8.823,115.225],place:'Geger Beach, Bali',country:'Indonesia',about:'Seaweed farmers below the temple',facts:[
-    "A reef offshore breaks the waves, so the water at Geger stays calm and shallow.",
-    "Farmers have long grown seaweed in the shallows here, tending it at low tide.",
-    "A temple, Pura Geger, looks out over the beach from the top of the cliff."]},
+  {id:'melasti',name:'Melasti Beach',short:'Melasti',at:[-8.848,115.161],place:'Melasti Beach, Ungasan, Bali',country:'Indonesia',about:'White sand below the limestone cliffs',facts:[
+    "The beach is named after melasti, a Hindu ceremony held by the sea in the days before the Balinese New Year. It still takes place here.",
+    "Sacred objects are carried down from the temples to be cleaned and blessed, and people leave the bad things of the past behind in the ocean.",
+    "Then comes Nyepi, the Day of Silence. For 24 hours everyone stays indoors with the lights low, and even Bali's airport closes."]},
   {id:'batur',name:'Mount Batur',short:'Batur',at:[-8.242,115.375],place:'Mount Batur, Bali',country:'Indonesia',about:'A dog above the clouds',facts:[
     "Batur stands in the crater of a much bigger, older volcano, next to a lake that fills part of it.",
     "In 1926 lava buried the village below. The people moved up to the crater's rim and rebuilt their temple there.",

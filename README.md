@@ -45,7 +45,7 @@ Every photograph in Around the world is free to share, from Wikimedia Commons or
 | Mount Snowdon | [Snowdon (Yr Wyddfa), Eryri](https://commons.wikimedia.org/wiki/File:Yr_Wyddfa_towards_Llyn_Llydaw_Crib_Goch_2019_01.jpg) | Julian Herzog | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | The Maldives | [The Maldives](https://commons.wikimedia.org/wiki/File:Felidhoo,_Maldives_%28Unsplash%29.jpg) | Ahmed Saffu | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | Ubud | [Tegallalang, near Ubud, Bali](https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
-| Geger Beach | [Geger Beach, Bali](https://www.flickr.com/photos/anniemole/5099983520/) | Annie Mole | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Melasti Beach | [Melasti Beach, Ungasan, Bali](https://commons.wikimedia.org/wiki/File:Melasti_Beach_side_view.jpg) | Dare2Leap | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Mount Batur | Mount Batur, Bali | Our own photo | Please don't reuse |
 | Nusa Dua | [Nusa Dua, Bali](https://commons.wikimedia.org/wiki/File:Pantai_nusa_dua_bali_saat_matahari_terbit_2.jpg) | Anton Ardyanto | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Nusa Penida | [Nusa Penida](https://commons.wikimedia.org/wiki/File:Kelingking_Beach_aerial_2026_01.jpg) | FBilula | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |

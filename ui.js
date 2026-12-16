@@ -82,7 +82,7 @@ $('jBack').onclick=()=>{ Snd.tap(); openScreen('home'); };
 // ---------- size picker ----------
 function sizePicker(s){
   const lv=level(); let rot=!!prof.settings.rot;
-  const credit=s.own?`<p class="credit">Our own photo · ${esc(s.when)}</p>`:s.by?`<p class="credit">Photograph: ${esc(s.by)} · ${licLink(s)}</p>`:'';
+  const credit=s.own?`<p class="credit">Our own photo${s.when?' · '+esc(s.when):''}</p>`:s.by?`<p class="credit">Photograph: ${esc(s.by)} · ${licLink(s)}</p>`:'';
   const sizes=()=>SIZES.map(z=>{ const k=K(s.id,z.n,rot), best=prof.done[k], sv=prof.saves[k], lock=lv<z.lvl;
     const fits=sizeFits(s,z), note=!fits?'Photo too small':lock?`Level ${z.lvl}`:sv?`In progress · ${nf(savedPlaced(sv))}`:best?`Best ${fmt(best)}`:z.n>BIG?z.name:`${gridOf(s,z).join(' × ')} · ${z.name}`;
     return `<button class="size" data-n="${z.n}" ${lock||!fits?'disabled':''} aria-label="${nf(z.n)} pieces, ${note}">${best?`<span class="done">${svgCheck}</span>`:''}<b>${nf(z.n)}</b><small>pieces</small><small>${note}</small></button>`; }).join('');
