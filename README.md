@@ -1,9 +1,9 @@
 # Puzzle Box: Marzena Edition
 
-A journey around the world in 34 jigsaws, on a walnut table in your browser. Drag pieces out of the box, pinch to zoom, join pieces together and snap them onto the board, from 12 pieces up to 1,000. Awards, gentle wooden click sounds and colour-blind friendly picture modes.
+A journey around the world in 35 jigsaws, on a walnut table in your browser. Drag pieces out of the box, pinch to zoom, join pieces together and snap them onto the board, from 12 pieces up to 1,000. Awards, gentle wooden click sounds and colour-blind friendly picture modes.
 
-- **Around the world:** starts in Kcynia in Poland, then Milton Keynes, Paris, Cornwall, Italy, the Canaries, the Tatra mountains, Thailand, Egypt, Portugal, Mount Snowdon in Wales, the Maldives, Bali and the dragon islands, and ends on Fuerteventura. Finish a stop at any size to open the next one.
-- **Four family collections** open as you level up. Their pictures and words are private: they are stored encrypted here, and the game asks for a password before it can show them.
+- **Around the world:** starts in Kcynia in Poland, then Milton Keynes, Paris, Cornwall, Italy, the Canaries, the Tatra mountains, Thailand, Iceland, Egypt, Portugal, Mount Snowdon in Wales, the Maldives, Bali and the dragon islands, and ends on Fuerteventura. Finish a stop at any size to open the next one.
+- **Four family collections** open as you level up. Their pictures and words are private: they are stored encrypted here, and the game asks for a password before it can show them. The same password swaps in our own photos at some of the stops.
 - **A map for every leg:** every stop has its pin. Each leg has its own pin shape as well as its own colour.
 - **Postcards:** finish a puzzle and the board lifts off the table and turns over: the picture, a little map and three facts about the place. Finished stops can show their postcard again.
 - **Turning pieces:** an optional harder mode for any puzzle. Pieces start turned; tap one to turn it.
@@ -15,7 +15,7 @@ The Cornish game it grew from: [Puzzle Box](https://github.com/mattBollington/pu
 
 ## Picture credits
 
-Every photograph in Around the world is free to share, from Wikimedia Commons or Flickr; each links to its source page. All of them were cropped to fit the board and saved at smaller sizes. The changed copies of CC BY-SA photographs are shared under the same licence as the original.
+Every photograph in Around the world is free to share, from Wikimedia Commons or Flickr, unless it says it's our own; each links to its source page. All of them were cropped to fit the board and saved at smaller sizes. The changed copies of CC BY-SA photographs are shared under the same licence as the original.
 
 | Stop | Picture | By | Licence |
 | --- | --- | --- | --- |
@@ -38,6 +38,7 @@ Every photograph in Around the world is free to share, from Wikimedia Commons or
 | Phi Phi Islands | [Ko Phi Phi](https://commons.wikimedia.org/wiki/File:Isla_Phi_Phi_Lay,_Tailandia,_2013-08-19,_DD_04.JPG) | Diego Delso | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Koh Samui | [Ko Samui](https://commons.wikimedia.org/wiki/File:Tha%C3%AFlande_-_Ko_Samui_-_Ang_Thong_%2813378657915%29.jpg) | Nicolas Vollmer | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | Koh Tao | [Ko Tao](https://commons.wikimedia.org/wiki/File:Ko_Tao_-_Mango_Bay.JPG) | Franz Winter | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Iceland | [Thingvellir](https://commons.wikimedia.org/wiki/File:%C3%96xar%C3%A1rfoss,_Parque_Nacional_de_%C3%9Eingvellir,_Su%C3%B0urland,_Islandia,_2014-08-16,_DD_029.JPG) | Diego Delso | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Hurghada | [Makadi Bay, near Hurghada](https://commons.wikimedia.org/wiki/File:Unterwasserwelt_im_Roten_Meer,_%C3%84gypten_DSCF4057WI.jpg) | Kora27 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Valley of the Kings | [Valley of the Kings, Luxor](https://commons.wikimedia.org/wiki/File:KV9_Tomb_of_Ramses_V-VI_Burial_chamber_DSC01655.jpg) | Nova13 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Albufeira | [Praia do Peneco, Albufeira](https://commons.wikimedia.org/wiki/File:Praia_do_Peneco_-_Albufeira_-_Portugal_%283814085727%29.jpg) | Vitor Oliveira | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
@@ -45,7 +46,7 @@ Every photograph in Around the world is free to share, from Wikimedia Commons or
 | The Maldives | [The Maldives](https://commons.wikimedia.org/wiki/File:Felidhoo,_Maldives_%28Unsplash%29.jpg) | Ahmed Saffu | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | Ubud | [Tegallalang, near Ubud, Bali](https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | Geger Beach | [Geger Beach, Bali](https://www.flickr.com/photos/anniemole/5099983520/) | Annie Mole | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| Mount Batur | [Mount Batur, Bali](https://commons.wikimedia.org/wiki/File:Gubuk_Derita.jpg) | Made agus devayana | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Mount Batur | Mount Batur, Bali | Our own photo | Please don't reuse |
 | Nusa Dua | [Nusa Dua, Bali](https://commons.wikimedia.org/wiki/File:Pantai_nusa_dua_bali_saat_matahari_terbit_2.jpg) | Anton Ardyanto | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Nusa Penida | [Nusa Penida](https://commons.wikimedia.org/wiki/File:Kelingking_Beach_aerial_2026_01.jpg) | FBilula | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | Lombok | [Mount Rinjani, Lombok](https://commons.wikimedia.org/wiki/File:Gunung_Rinjani_dan_danau_Segara_Anak.jpg) | Suryasriyama | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |

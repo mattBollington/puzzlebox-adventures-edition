@@ -144,6 +144,7 @@ async function play(sid,n,rot,from){
   $('tray').replaceChildren(); $('pCount').textContent=''; $('pFill').style.width='0'; $('boxCount').textContent='…'; $('lid').getContext('2d').clearRect(0,0,116,88);
   $('pTitle').textContent=sc.name; hint('Unpacking the picture…');
   Engine.clear(); applySettings();
+  await Family.settled();
   try{ await Art.load(sid,n>BIG); }catch(_){ hint('This picture could not be loaded. Check your connection and try again.'); return; }
   await new Promise(r=>setTimeout(r,30)); if(!cur||cur.key!==key) return;
   const sv=prof.saves[key]; const [cols,rows]=gridOf(sc,z); Engine.start(sv||{scene:sid,cols,rows,seed:(Math.random()*1e9)|0,rotate:!!rot});

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Puzzle Box: Marzena Edition</title>
-<meta name="description" content="A relaxing jigsaw game on a walnut table. Follow a journey of 34 stops around the world, from Poland and Paris to Sicily, Thailand, the Maldives and Komodo, with puzzles from 12 to 1,000 pieces.">
+<meta name="description" content="A relaxing jigsaw game on a walnut table. Follow a journey of 35 stops around the world, from Poland and Paris to Sicily, Thailand, the Maldives and Komodo, with puzzles from 12 to 1,000 pieces.">
 <!-- Playtest: stay out of search engines, but let chat apps show the preview card. Remove noindex at launch. -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Puzzle Box: Marzena Edition">
-<meta property="og:description" content="Jigsaws in your browser: a journey of 34 stops around the world, with puzzles from 12 to 1,000 pieces."> 
+<meta property="og:description" content="Jigsaws in your browser: a journey of 35 stops around the world, with puzzles from 12 to 1,000 pieces."> 
 <meta property="og:url" content="https://mattbollington.github.io/puzzlebox-marzena-edition/">
 <meta property="og:image" content="https://mattbollington.github.io/puzzlebox-marzena-edition/preview.png">
 <meta property="og:image:width" content="1200">
@@ -82,6 +82,8 @@ svg{display:block}
 .subtop h1{font-size:clamp(30px,7vw,42px);text-shadow:0 3px 0 #0006}
 .subtop p{margin:2px 0 0;color:#e8d6bf;font-weight:700}
 .narrow{max-width:760px}
+#jOwn:not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:0 0 16px;padding:8px 16px;font-size:17px}
+#jOwn svg{width:20px;height:20px;flex:none}
 .jmap{border-radius:20px;overflow:hidden;border:3px solid #fff8ec;box-shadow:0 10px 30px #0007;background:#1c4c69}
 .jmap canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
 .legend{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--paper)}
@@ -341,6 +343,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
  <div class="wrap narrow">
   <header class="subtop"><button class="hbtn" id="jBack" aria-label="Back to home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1 id="jTitle">Around the world</h1><p id="jCount"></p></div></header>
   <p class="note" id="jNote"></p>
+  <button class="go alt" id="jOwn" hidden></button>
   <div class="jmap" id="jMapBox"><canvas id="jMap" role="img" aria-label="Map with every place in this collection pinned. The list below has them all."></canvas><div class="legend" id="jLegend"></div></div>
   <div class="bar jbar"><i id="jFill"></i></div>
   <div id="trailWrap"></div>

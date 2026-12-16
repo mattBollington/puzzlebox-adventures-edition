@@ -50,6 +50,7 @@ function askPassword(c){
 function renderJourney(){
   const C=curCol, L=C.legs, st=listOf(C), kd=doneOf(st), sameView=L.every(e=>e.view===L[0].view); $('jCount').textContent=`${kd} of ${st.length} ${C.many} finished`;
   $('jTitle').textContent=C.name; $('jNote').textContent=C.note||'Oldest first. Finish each picture, at any size, to open the next one. The numbers on the map are how many pictures come from each place.'; $('jFoot').textContent=C.foot; $('jLegend').hidden=L.length<2; $('jFill').style.width=(kd/st.length*100)+'%';
+  const own=$('jOwn'); own.hidden=!!C.family||Family.ready||Family.known; own.innerHTML=`${svgKey}<span>Family? See our own photos here</span>`;
   const next=st.find(s=>!doneAny(s.id)&&stopOpen(s.id)); let html='';
   const legAt=legOfStops(st,L), auto=next?legAt[st.indexOf(next)]:sameView?0:-1, shown=mapLeg===null?auto:mapLeg;
   drawMapNow=()=>{ mapPins=drawJourneyMap($('jMap'),st,s=>({done:doneAny(s.id),open:stopOpen(s.id),next:s===next}),shown,L,!!C.family); }; drawMapNow();
@@ -75,12 +76,13 @@ $('jMap').addEventListener('click',e=>{ const r=$('jMap').getBoundingClientRect(
   let best=null, bd=1e9; mapPins.forEach(p=>{ const d=Math.hypot(p.x-mx,p.y-my); if(d<p.r&&d<bd){ best=p; bd=d; } }); if(!best) return; if($('jLegend').querySelector('[data-e="-1"][aria-pressed="true"]')){ Snd.init(); Snd.tap(); showLeg(best.leg); } else tapStop(best.id); });
 addEventListener('resize',()=>{ if(!$('journey').hidden) drawMapNow(); });
 if(document.fonts) document.fonts.ready.then(()=>{ if(!$('journey').hidden) drawMapNow(); });
+$('jOwn').onclick=()=>{ Snd.init(); Snd.tap(); askPassword(COLS[0]); };
 $('jBack').onclick=()=>{ Snd.tap(); openScreen('home'); };
 
 // ---------- size picker ----------
 function sizePicker(s){
   const lv=level(); let rot=!!prof.settings.rot;
-  const credit=s.by?`<p class="credit">Photograph: ${esc(s.by)} · ${licLink(s)}</p>`:'';
+  const credit=s.own?`<p class="credit">Our own photo · ${esc(s.when)}</p>`:s.by?`<p class="credit">Photograph: ${esc(s.by)} · ${licLink(s)}</p>`:'';
   const sizes=()=>SIZES.map(z=>{ const k=K(s.id,z.n,rot), best=prof.done[k], sv=prof.saves[k], lock=lv<z.lvl;
     const fits=sizeFits(s,z), note=!fits?'Photo too small':lock?`Level ${z.lvl}`:sv?`In progress · ${nf(savedPlaced(sv))}`:best?`Best ${fmt(best)}`:z.n>BIG?z.name:`${gridOf(s,z).join(' × ')} · ${z.name}`;
     return `<button class="size" data-n="${z.n}" ${lock||!fits?'disabled':''} aria-label="${nf(z.n)} pieces, ${note}">${best?`<span class="done">${svgCheck}</span>`:''}<b>${nf(z.n)}</b><small>pieces</small><small>${note}</small></button>`; }).join('');
@@ -126,8 +128,9 @@ function settingsUI(){ const s=prof.settings, tog=(id,label,on,hint)=>`<div><div
     else { b.dataset.arm=1; b.textContent='Tap again to erase levels, awards and saves'; b.classList.add('warn'); } };
 }
 const licLink=s=>s.licurl?`<a href="${esc(s.licurl)}" target="_blank" rel="noopener">${esc(s.lic)}</a>`:esc(s.lic);
-function credits(){ openModal(`${head('Picture credits','Every photograph in Around the world is free to share, thanks to these photographers')}<div class="creds">${JOURNEY.map(s=>`<p><b>${esc(s.name)}</b> · ${esc(s.by)} · ${licLink(s)} · <a href="${esc(s.page)}" target="_blank" rel="noopener">source</a></p>`).join('')}
+function credits(){ openModal(`${head('Picture credits','The free photographs in Around the world, thanks to these photographers')}<div class="creds">${JOURNEY.map(s=>({name:s.name,...PHOTOS[s.id]})).filter(s=>!s.own).map(s=>`<p><b>${esc(s.name)}</b> · ${esc(s.by)} · ${licLink(s)} · <a href="${esc(s.page)}" target="_blank" rel="noopener">source</a></p>`).join('')}
     <p class="hint">The photographs are from Wikimedia Commons, and one is from Flickr. They have been trimmed and made smaller for the game, and the colour vision settings change their colours. Photographs under a CC BY-SA licence are shared here under that same licence.</p>
+    <p class="hint">A few stops show our own photos. Those are ours, so please don't copy them.</p>
     <p class="hint">Maps made with Natural Earth. Fonts: Fredoka and Nunito, under the SIL Open Font License.</p></div>`,'Picture credits'); }
 $('bSet').onclick=()=>{ Snd.init(); Snd.tap(); settingsUI(); };
 function applySettings(){ const s=prof.settings; Art.setMode(s.cv); Engine.opts.strong=s.strong; Engine.opts.assist=ASSIST.find(a=>a[0]===s.assist)[2]; if(!Engine.get()) Engine.opts.ghost=s.ghost;

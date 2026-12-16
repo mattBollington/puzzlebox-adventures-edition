@@ -1,4 +1,4 @@
-// The journey: 34 stops in travelling order, split into 8 legs. Photographers and licences are in credits.js,
+// The journey: 35 stops in travelling order, split into 9 legs. Photographers and licences are in credits.js,
 // which is made by the photo script, so this file only holds the words and the places.
 // The other collections are in collections.js.
 
@@ -13,6 +13,8 @@ const LEGS=[
     names:[['SPAIN',40,-4,'big'],['POLAND',52.3,19.2,'big'],['FRANCE',46.8,2.3,'land'],['ALGERIA',29.5,3,'land'],['Atlantic Ocean',37.5,-15.5,'sea'],['Mediterranean Sea',35.1,18.4,'sea']]},
   {from:'bangkok',name:'Thailand',when:'Bangkok and six days of islands',view:'thailand',c:'#7a3fc4',shape:'hex',
     names:[['THAILAND',14.2,102.2,'big'],['MYANMAR',13.6,98.3,'land'],['CAMBODIA',12.6,104.2,'land'],['Andaman Sea',10.2,96.9,'sea'],['Gulf of Thailand',10.6,101.6,'sea']]},
+  {from:'iceland',name:'Iceland',when:'A winter trip to the far north',view:'iceland',c:'#4d5a66',shape:'shield',
+    names:[['ICELAND',65.05,-18.4,'big'],['Atlantic Ocean',63.15,-16.6,'sea'],['Greenland Sea',66.75,-20.5,'sea']]},
   {from:'hurghada',name:'Red Sea to the Maldives',when:'Egypt, Portugal, Wales and the Indian Ocean',view:'egypt',c:'#a82f63',shape:'triangle',
     names:[['EGYPT',27.6,28.6,'big'],['PORTUGAL',41.6,-12.4,'land'],['INDIA',22,78.5,'land'],['SAUDI ARABIA',23.6,45.5,'land'],['Arabian Sea',13.5,63.5,'sea'],['Atlantic Ocean',31.5,-13.6,'sea']]},
   {from:'ubud',name:'Bali',when:'Rice terraces, beaches and a volcano',view:'bali',c:'#1b7390',shape:'star',
@@ -22,7 +24,7 @@ const LEGS=[
   {from:'fuerteventura',name:'One last island',when:'Back to the Canaries',view:'last',c:'#3f55b5',shape:'heart',
     names:[['TENERIFE',28.78,-16.75,'land'],['GRAN CANARIA',27.62,-15.6,'land'],['LANZAROTE',29.32,-13.5,'land'],['AFRICA',27.75,-12.95,'land'],['Atlantic Ocean',29.4,-16.3,'sea']]}];
 // labels on the map of the whole journey
-const ALLNAMES=[['Atlantic Ocean',-9,-8,'sea'],['Indian Ocean',-12,78,'sea'],['Arabian Sea',13,63,'sea'],['EUROPE',56,38,'land'],['AFRICA',12,20,'land'],['ASIA',42,90,'land']];
+const ALLNAMES=[['Atlantic Ocean',-9,-8,'sea'],['Indian Ocean',-10,78,'sea'],['Arabian Sea',13,63,'sea'],['EUROPE',56,38,'land'],['AFRICA',12,20,'land'],['ASIA',42,90,'land']];
 
 // id: also the photo's file name. short: the name on the map. at: [latitude, longitude] of the picture
 const STOPS=[
@@ -106,6 +108,11 @@ const STOPS=[
     "From 1933 to 1947 it was a prison island for political prisoners, until all of them were pardoned.",
     "Now it's one of the most popular places in the world to learn to scuba dive."]},
 
+  {id:'iceland',name:'Iceland',short:'Iceland',at:[64.256,-21.128],place:'Thingvellir',country:'Iceland',about:'The Öxarárfoss waterfall at Thingvellir',facts:[
+    "Iceland's parliament first met out in the open at Thingvellir in the year 930. It's the oldest parliament in the world.",
+    "The valley is a rift between two of the plates that make up the Earth's crust. America and Europe drift about 2 centimetres further apart here every year.",
+    "Divers swim down the gap at Silfra, in water that has spent 30 to 100 years trickling through lava rock. That's why it's so clear."]},
+
   {id:'hurghada',name:'Hurghada',short:'Hurghada',at:[26.99,33.9],place:'Makadi Bay, near Hurghada',country:'Egypt',about:'Bright fish over a Red Sea reef',facts:[
     "Hurghada began as a small fishing village in the early 1900s. Now it stretches nearly 40 kilometres along the coast.",
     "More than 1,200 kinds of fish live in the Red Sea, and about one in ten is found nowhere else on Earth.",
@@ -117,7 +124,7 @@ const STOPS=[
   {id:'albufeira',name:'Albufeira',short:'Albufeira',at:[37.087,-8.253],place:'Praia do Peneco, Albufeira',country:'Portugal',about:'The white town above Peneco beach',facts:[
     "The name comes from an Arabic word for a lagoon. The Moors held the town until 1249, longer than almost anywhere else in Portugal.",
     "In 1755 a great earthquake sent waves about 10 metres high into the town. Only 27 houses were left standing, and even those were in ruins.",
-    "This beach is also called Tunnel Beach, after the 20-metre tunnel through the cliff that joins it to the town."]},
+    "Peneco beach is also called Tunnel Beach, after the 20-metre tunnel through the cliff that joins it to the town."]},
   {id:'snowdon',name:'Mount Snowdon',short:'Snowdon',at:[53.0685,-4.0763],place:'Snowdon (Yr Wyddfa), Eryri',country:'Wales',about:'Crib Goch and the lakes, from near the top',facts:[
     "Snowdon is 1,085 metres high, the highest mountain in Wales. Its Welsh name, Yr Wyddfa, means a burial mound.",
     "In legend it's the grave of Rhita Gawr, a giant with a cloak made of kings' beards. King Arthur killed him when he came for Arthur's beard.",
@@ -135,7 +142,7 @@ const STOPS=[
     "A reef offshore breaks the waves, so the water at Geger stays calm and shallow.",
     "Farmers have long grown seaweed in the shallows here, tending it at low tide.",
     "A temple, Pura Geger, looks out over the beach from the top of the cliff."]},
-  {id:'batur',name:'Mount Batur',short:'Batur',at:[-8.242,115.375],place:'Mount Batur, Bali',country:'Indonesia',about:'A hut on the lake beside the volcano',facts:[
+  {id:'batur',name:'Mount Batur',short:'Batur',at:[-8.242,115.375],place:'Mount Batur, Bali',country:'Indonesia',about:'A dog above the clouds',facts:[
     "Batur stands in the crater of a much bigger, older volcano, next to a lake that fills part of it.",
     "In 1926 lava buried the village below. The people moved up to the crater's rim and rebuilt their temple there.",
     "Many visitors climb it in the dark to watch the sun come up from the top."]},
@@ -149,7 +156,7 @@ const STOPS=[
     "Manta rays glide along the south coast, where small fish nibble them clean."]},
 
   {id:'lombok',name:'Lombok',short:'Lombok',at:[-8.41,116.46],place:'Mount Rinjani, Lombok',country:'Indonesia',about:'The lake inside Rinjani',facts:[
-    "Rinjani, at 3,726 metres, is the second highest volcano in Indonesia, with a deep lake inside its crater.",
+    "The island's great volcano, Rinjani, is 3,726 metres high, the second highest in Indonesia, with a deep lake inside its crater.",
     "In 1257 its neighbour Samalas blew apart in one of the biggest eruptions of the last 10,000 years.",
     "The sea between Bali and Lombok is part of the Wallace Line, where Asia's animals give way to Australia's."]},
   {id:'labuan-bajo',name:'Labuan Bajo',short:'Labuan Bajo',at:[-8.49,119.877],place:'Labuan Bajo, Flores',country:'Indonesia',about:'Harbour of the sea people',facts:[

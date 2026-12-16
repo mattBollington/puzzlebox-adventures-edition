@@ -6,6 +6,7 @@ const legOfStops=(st,L=LEGS)=>{ let e=0; return st.map(s=>{ const k=L.findIndex(
 // every pin shape as points on a circle of radius 1 (the circle and heart are drawn as curves)
 const ngon=(n,r,a0,r2)=>Array.from({length:r2?n*2:n},(_,i)=>{ const a=a0+i*Math.PI*2/(r2?n*2:n), k=r2&&i%2?r2:r; return [Math.cos(a)*k,Math.sin(a)*k]; });
 const PIN={ square:[[-.9,-.9],[.9,-.9],[.9,.9],[-.9,.9]], diamond:ngon(4,1.24,0), hex:ngon(6,1.08,Math.PI/6), triangle:ngon(3,1.5,-Math.PI/2).map(([x,y])=>[x,y+.25]),
+  shield:[[-.95,-.95],[.95,-.95],[.95,.25],[0,1.3],[-.95,.25]],
   star:ngon(5,1.42,-Math.PI/2,.82), plus:[[-.5,-1.1],[.5,-1.1],[.5,-.5],[1.1,-.5],[1.1,.5],[.5,.5],[.5,1.1],[-.5,1.1],[-.5,.5],[-1.1,.5],[-1.1,-.5],[-.5,-.5]] };
 const PINW={diamond:1.24,triangle:1.2,star:1.35,plus:1.1,heart:1.25}; // how far each shape reaches sideways
 function pinShape(x,shape,cx,cy,r){ x.beginPath();

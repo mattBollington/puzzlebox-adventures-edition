@@ -14,7 +14,7 @@ function showPostcard(s,opt={}){
     <button class="pc-front" id="pcFront" aria-label="Turn the postcard over"><canvas id="pcF"></canvas><span class="pc-hint" hidden>Tap to turn over</span></button>
     <div class="pc-back" id="pcBack" hidden>
       <div class="pc-top">
-        <div><p class="pc-kick">${col.family?'Picture':'Stop'} ${i+1} of ${st.length} · ${esc(col.family?col.name:e.name)}</p><h2>${esc(s.name)}</h2><p class="pc-by">${col.family?esc(s.when||s.about):'Photograph by '+esc(s.by)}</p></div>
+        <div><p class="pc-kick">${col.family?'Picture':'Stop'} ${i+1} of ${st.length} · ${esc(col.family?col.name:e.name)}</p><h2>${esc(s.name)}</h2><p class="pc-by">${col.family?esc(s.when||s.about):s.own?'Our own photo, '+esc(s.when):'Photograph by '+esc(s.by)}</p></div>
         <div class="pc-stamp" aria-hidden="true" style="--c:${e.c}">${pinIcon(e,30)}<span>${esc(s.country||'Family')}</span></div>
       </div>
       <div class="pc-body${where?'':' nomap'}">

@@ -18,10 +18,13 @@ function mapHue(h,m){ for(let i=1;i<m.length;i++){ if(h<=m[i][0]){ const [x0,y0]
 // three copies of each: thumbs/ for lists, the everyday one, and hi/ for puzzles over 300 pieces. PHOTOS is in credits.js
 const P0='photos/';
 A.scenes = [];
-A.addPhotos = (set,list) => list.forEach(s=>{ const p=PHOTOS[s.id]||{}, f=P0+set+'/';
-  A.scenes.push({...s,...p,lvl:1,set,kind:'photo',full:f+s.id+'.jpg',small:f+'thumbs/'+s.id+'.jpg',hi:p.hiW?f+'hi/'+s.id+'.jpg':null}); });
+A.addPhotos = (set,list) => list.forEach(s=>{ const p=PHOTOS[s.id]||{}, f=P0+set+'/', n=(p.file||s.id)+'.jpg';
+  A.scenes.push({...s,...p,lvl:1,set,kind:'photo',full:f+n,small:f+'thumbs/'+n,hi:p.hiW?f+'hi/'+n:null}); });
 // the family pictures come scrambled, so they arrive as blobs: small(s) at once, full(s) when a puzzle starts (collections.js)
 A.addFamily = (set,list,small,full) => { A.scenes=A.scenes.filter(s=>s.set!==set); list.forEach(s=>A.scenes.push({...s,lvl:1,set,kind:'photo',tall:s.h>s.w,hiW:s.w,hiH:s.h,hi:null,small:URL.createObjectURL(small(s)),blob:()=>full(s)})); };
+// our own photo of a stop takes the place of the public one, with its own words and spot on the map, once the family password is in
+A.swapIn = (o,small,full) => { const s=A.byId(o.id); if(!s) return; Object.assign(s,o,{own:true,by:'',tall:o.h>o.w,hiW:o.w,hiH:o.h,hi:null,small:URL.createObjectURL(small),blob:full});
+  delete imgs[o.id]; delete smalls[o.id]; Object.keys(cache).forEach(k=>{ if(k.startsWith(o.id+'|')) delete cache[k]; }); if(hiId===o.id){ hiId=null; hiImg=null; } };
 A.byId = id => A.scenes.find(s => s.id === id);
 A.inSet = set => A.scenes.filter(s => s.set === set);
 
@@ -31,10 +34,10 @@ function loadImg(src){ return new Promise((res,rej)=>{ const i=new Image(); i.on
 // sharp=true loads the big copy instead; only one is kept at a time, as each takes about 40 MB once opened
 A.load = (id,sharp) => { const s=A.byId(id); if(!s) return Promise.resolve();
   if(sharp&&s.hi){ if(hiId===id) return Promise.resolve(hiImg); hiId=null; hiImg=null; return loadImg(s.hi).then(i=>{ hiId=id; return hiImg=i; }); }
-  if(imgs[id]) return Promise.resolve(imgs[id]); if(!s.blob) return loadImg(s.full).then(i=>imgs[id]=i);
+  if(imgs[id]) return Promise.resolve(imgs[id]); if(!s.blob) return loadImg(s.full).then(i=>s.blob?A.load(id):imgs[id]=i);
   // family pictures are all large, so only the last two stay open
   return s.blob().then(b=>{ const u=URL.createObjectURL(b); return loadImg(u).finally(()=>URL.revokeObjectURL(u)); }).then(i=>{ fam=fam.filter(k=>k!==id).concat(id); while(fam.length>2) delete imgs[fam.shift()]; return imgs[id]=i; }); };
-A.loadThumb = id => { const s=A.byId(id); if(!s) return Promise.resolve(); if(smalls[id]) return Promise.resolve(smalls[id]); return loadImg(s.small).then(i=>smalls[id]=i); };
+A.loadThumb = id => { const s=A.byId(id); if(!s) return Promise.resolve(); if(smalls[id]) return Promise.resolve(smalls[id]); const f=s.small; return loadImg(f).then(i=>s.small===f?smalls[id]=i:A.loadThumb(id)); };
 // fill w by h with the picture, trimming what sticks out; fx and fy (0 to 1) say which part to keep in the middle
 function cover(x,img,w,h,s={}){ const k=Math.max(w/img.width,h/img.height), dw=img.width*k, dh=img.height*k, at=(f,d,a)=>Math.min(0,Math.max(a-d,a/2-(f??.5)*d)); x.drawImage(img,at(s.fx,dw,w),at(s.fy,dh,h),dw,dh); }
 function h2(p,q,t){ if(t<0)t+=1; if(t>1)t-=1; return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p; }
