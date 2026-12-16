@@ -2,15 +2,15 @@
 // other games share this web address, so this one only ever clears its own old copies.
 // The full-size photographs are cached the first time each puzzle is played.
 // The family pictures look after themselves: collections.js keeps them, still scrambled, in pbadventures-family.
-const VERSION = 'pbadventures-20261216151902';
+const VERSION = 'pbadventures-20261216153331';
 const ASSETS = [
   './', 'index.html', 'credits.js', 'art.js', 'stops.js', 'mapdata.js', 'map.js', 'family.js', 'collections.js',
   'postcards.js', 'engine.js', 'core.js', 'ui.js', 'manifest.webmanifest', 'fonts/fonts.css',
   'fonts/fredoka-500.woff2', 'fonts/fredoka-600.woff2', 'fonts/nunito-400.woff2', 'fonts/nunito-600.woff2',
   'fonts/nunito-700.woff2', 'fonts/nunito-800.woff2', 'icons/icon.svg', 'icons/icon-180.png',
-  'icons/icon-192.png', 'icons/icon-512.png', 'photos/world/thumbs/bangkok.jpg',
-  'photos/world/thumbs/batur.jpg', 'photos/world/thumbs/cornwall.jpg', 'photos/world/thumbs/etna.jpg',
-  'photos/world/thumbs/faro.jpg', 'photos/world/thumbs/florence.jpg', 'photos/world/thumbs/fuerteventura.jpg',
+  'icons/icon-192.png', 'icons/icon-512.png', 'photos/world/thumbs/albufeira.jpg',
+  'photos/world/thumbs/bangkok.jpg', 'photos/world/thumbs/batur.jpg', 'photos/world/thumbs/cornwall.jpg',
+  'photos/world/thumbs/etna.jpg', 'photos/world/thumbs/florence.jpg', 'photos/world/thumbs/fuerteventura.jpg',
   'photos/world/thumbs/geger.jpg', 'photos/world/thumbs/gran-canaria.jpg', 'photos/world/thumbs/hurghada.jpg',
   'photos/world/thumbs/jimbaran.jpg', 'photos/world/thumbs/kcynia.jpg', 'photos/world/thumbs/kings.jpg',
   'photos/world/thumbs/komodo.jpg', 'photos/world/thumbs/labuan-bajo.jpg', 'photos/world/thumbs/lombok.jpg',

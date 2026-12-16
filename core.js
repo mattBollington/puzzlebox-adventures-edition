@@ -62,7 +62,14 @@ const unK=k=>{ const [sid,n,r]=k.split(':'); return [sid,+n,r==='r']; };
 const fresh=()=>({xp:0,done:{},ach:{},stats:{pieces:0,puzzles:0,scenes:{}},saves:{},last:null,seen:false,
   settings:{vol:.7,haptics:true,cv:'standard',strong:false,assist:'normal',ghost:false,rm:false,rot:false}});
 let prof=fresh(), cur=null;  // cur = {key, scene, size, rot, from}
-function loadProf(d){ let p=d&&d.prof; if(!p){ try{ p=JSON.parse(localStorage.getItem(KEY)); }catch(_){} } const f=fresh(); if(p) prof={...f,...p,stats:{...f.stats,...p.stats},settings:{...f.settings,...p.settings}}; }
+function loadProf(d){ let p=d&&d.prof; if(!p){ try{ p=JSON.parse(localStorage.getItem(KEY)); }catch(_){} } const f=fresh(); if(p) prof={...f,...p,stats:{...f.stats,...p.stats},settings:{...f.settings,...p.settings}}; moved(); }
+// stops that were swapped for another place: anything finished or half done at the old one carries over to the new one
+const SWAPS={faro:'albufeira'};
+function moved(){ for(const [a,b] of Object.entries(SWAPS)){ const to=k=>b+k.slice(a.length), mine=o=>Object.keys(o).filter(k=>k.startsWith(a+':'));
+  for(const k of mine(prof.done)){ prof.done[to(k)]=Math.min(prof.done[k],prof.done[to(k)]??Infinity); delete prof.done[k]; }
+  for(const k of mine(prof.saves)){ if(!prof.saves[to(k)]) prof.saves[to(k)]={...prof.saves[k],scene:b}; delete prof.saves[k]; }
+  if(prof.last&&prof.last.startsWith(a+':')) prof.last=to(prof.last);
+  if(prof.stats.scenes[a]){ prof.stats.scenes[b]=1; delete prof.stats.scenes[a]; } } }
 let saveT=0;
 function save(now){ if(cur&&Engine.get()&&!Engine.get().done){ prof.saves[cur.key]=Engine.serialize(); prof.last=cur.key; }
   clearTimeout(saveT); const w=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(prof)); }catch(_){} }; now?w():saveT=setTimeout(w,600); }

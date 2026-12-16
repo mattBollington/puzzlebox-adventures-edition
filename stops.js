@@ -114,10 +114,10 @@ const STOPS=[
     "For nearly 500 years the pharaohs were buried here, in tombs cut deep into the rock. More than 60 have been found.",
     "The mountain above the valley is shaped like a pyramid, which may be why they chose this place.",
     "In November 1922 a single step in the sand led Howard Carter's team to the tomb of Tutankhamun."]},
-  {id:'faro',name:'Faro',short:'Faro',at:[37.013,-7.935],place:'Faro, the Algarve',country:'Portugal',about:'Boats on the Ria Formosa lagoon',facts:[
-    "Faro is the most southerly city on the Portuguese mainland, and the capital of the Algarve.",
-    "Behind the Carmo church is a small chapel lined with bones and more than 1,000 skulls, finished in 1816.",
-    "In the 1590s the Earl of Essex raided the city and carried off the bishop's library. The books ended up in Oxford."]},
+  {id:'albufeira',name:'Albufeira',short:'Albufeira',at:[37.087,-8.253],place:'Praia do Peneco, Albufeira',country:'Portugal',about:'The white town above Peneco beach',facts:[
+    "The name comes from an Arabic word for a lagoon. The Moors held the town until 1249, longer than almost anywhere else in Portugal.",
+    "In 1755 a great earthquake sent waves about 10 metres high into the town. Only 27 houses were left standing, and even those were in ruins.",
+    "This beach is also called Tunnel Beach, after the 20-metre tunnel through the cliff that joins it to the town."]},
   {id:'snowdon',name:'Mount Snowdon',short:'Snowdon',at:[53.0685,-4.0763],place:'Snowdon (Yr Wyddfa), Eryri',country:'Wales',about:'Crib Goch and the lakes, from near the top',facts:[
     "Snowdon is 1,085 metres high, the highest mountain in Wales. Its Welsh name, Yr Wyddfa, means a burial mound.",
     "In legend it's the grave of Rhita Gawr, a giant with a cloak made of kings' beards. King Arthur killed him when he came for Arthur's beard.",

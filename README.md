@@ -40,7 +40,7 @@ Every photograph in Around the world is free to share, from Wikimedia Commons or
 | Koh Tao | [Ko Tao](https://commons.wikimedia.org/wiki/File:Ko_Tao_-_Mango_Bay.JPG) | Franz Winter | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Hurghada | [Makadi Bay, near Hurghada](https://commons.wikimedia.org/wiki/File:Unterwasserwelt_im_Roten_Meer,_%C3%84gypten_DSCF4057WI.jpg) | Kora27 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Valley of the Kings | [Valley of the Kings, Luxor](https://commons.wikimedia.org/wiki/File:KV9_Tomb_of_Ramses_V-VI_Burial_chamber_DSC01655.jpg) | Nova13 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| Faro | [Faro, the Algarve](https://commons.wikimedia.org/wiki/File:Anchored_small_boats,_Ria_Formosa,_Faro,_Portugal_julesvernex2.jpg) | Jules Verne Times Two | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Albufeira | [Praia do Peneco, Albufeira](https://commons.wikimedia.org/wiki/File:Praia_do_Peneco_-_Albufeira_-_Portugal_%283814085727%29.jpg) | Vitor Oliveira | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | Mount Snowdon | [Snowdon (Yr Wyddfa), Eryri](https://commons.wikimedia.org/wiki/File:Yr_Wyddfa_towards_Llyn_Llydaw_Crib_Goch_2019_01.jpg) | Julian Herzog | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | The Maldives | [The Maldives](https://commons.wikimedia.org/wiki/File:Felidhoo,_Maldives_%28Unsplash%29.jpg) | Ahmed Saffu | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | Ubud | [Tegallalang, near Ubud, Bali](https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
