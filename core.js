@@ -1,6 +1,7 @@
 // Core: profile and progression, sound, awards, and the play screen. ui.js builds the other screens.
 const $=id=>document.getElementById(id);
 // this game shares mattbollington.github.io with the first Puzzle Box, so its saved progress needs its own name
+// (it keeps the game's first name, Adventures Edition: changing it would lose everyone's progress)
 const KEY='puzzlebox-adventures-v1';
 const SIZES=[{n:12,c:4,r:3,lvl:1,name:'Cosy'},{n:24,c:6,r:4,lvl:1,name:'Easy'},{n:48,c:8,r:6,lvl:2,name:'Relaxed'},{n:96,c:12,r:8,lvl:4,name:'Steady'},{n:150,c:15,r:10,lvl:6,name:'Big'},{n:300,c:20,r:15,lvl:9,name:'Epic'},
   {n:500,c:25,r:20,lvl:10,name:'Grand'},{n:1000,c:37,r:27,lvl:10,name:'Thousand'}];

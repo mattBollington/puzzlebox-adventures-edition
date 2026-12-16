@@ -21,7 +21,10 @@ const Family=(()=>{
     let r=box&&await box.match(url); if(!r){ r=await fetch(url); if(!r.ok) throw new Error('Could not load '+name); if(box) await box.put(url,r.clone()).catch(()=>{}); }
     return new Uint8Array(await r.arrayBuffer()); };
   const picture=async name=>{ const u=await bytes(name); return new Blob([await unseal(key,u,name)],{type:'image/webp'}); };
-  async function load(raw){ const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']), keep=new Set();
+  // the game's web address has changed before: bring pictures saved under an old one along, so they are not downloaded twice
+  async function adopt(){ if(!window.caches) return; const b=await caches.open(STORE), dir=new URL(DIR,location.href).href;
+    for(const q of await b.keys()){ if(q.url.startsWith(dir)) continue; const r=await b.match(q), to=dir+q.url.split('/').pop(); if(r&&!await b.match(to)) await b.put(to,r); await b.delete(q); } }
+  async function load(raw){ await adopt().catch(()=>{}); const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']), keep=new Set();
     const packs=await Promise.all(Object.entries(FAMILY.sets).map(async([id,f])=>{ const u=await unseal(k,await bytes(f.pack),f.pack), n=new DataView(u.buffer,u.byteOffset).getUint32(0,true);
       keep.add(f.pack); return [id,JSON.parse(new TextDecoder().decode(u.subarray(4,4+n))),u.subarray(4+n)]; }));
     key=k; packs.forEach(([id,d,thumbs])=>{ const c=colById(id); c.legs=d.legs; c.cover=d.cover; d.stops.forEach(s=>keep.add(s.file));

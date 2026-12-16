@@ -1,4 +1,4 @@
-# Puzzle Box: Adventures Edition
+# Puzzle Box: Marzena Edition
 
 A journey around the world in 34 jigsaws, on a walnut table in your browser. Drag pieces out of the box, pinch to zoom, join pieces together and snap them onto the board, from 12 pieces up to 1,000. Awards, gentle wooden click sounds and colour-blind friendly picture modes.
 
@@ -9,7 +9,7 @@ A journey around the world in 34 jigsaws, on a walnut table in your browser. Dra
 - **Turning pieces:** an optional harder mode for any puzzle. Pieces start turned; tap one to turn it.
 - Works with the phone upright or on its side, and offline once it has loaded.
 
-Play: https://mattbollington.github.io/puzzlebox-adventures-edition/
+Play: https://mattbollington.github.io/puzzlebox-marzena-edition/
 
 The Cornish game it grew from: [Puzzle Box](https://github.com/mattBollington/puzzle-nook).
 
