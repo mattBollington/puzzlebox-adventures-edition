@@ -1,7 +1,7 @@
 // Offline support for the web version. Bump VERSION whenever you ship changes, and keep its pbadventures- beginning:
 // other games share this web address, so this one only ever clears its own old copies.
 // The full-size photographs are cached the first time each puzzle is played.
-const VERSION = 'pbadventures-20261215201138';
+const VERSION = 'pbadventures-20261216063055';
 const ASSETS = [
   './', 'index.html', 'credits.js', 'art.js', 'stops.js', 'mapdata.js', 'map.js', 'postcards.js', 'engine.js',
   'core.js', 'ui.js', 'manifest.webmanifest', 'fonts/fonts.css', 'fonts/fredoka-500.woff2',
@@ -17,8 +17,8 @@ const ASSETS = [
   'photos/world/thumbs/nusa-dua.jpg', 'photos/world/thumbs/paris.jpg', 'photos/world/thumbs/penida.jpg',
   'photos/world/thumbs/phi-phi.jpg', 'photos/world/thumbs/phuket.jpg', 'photos/world/thumbs/pisa.jpg',
   'photos/world/thumbs/samui.jpg', 'photos/world/thumbs/san-teodoro.jpg', 'photos/world/thumbs/san-vito.jpg',
-  'photos/world/thumbs/tao.jpg', 'photos/world/thumbs/taormina.jpg', 'photos/world/thumbs/ubud.jpg',
-  'photos/world/thumbs/yao-yai.jpg', 'photos/world/thumbs/zakopane.jpg',
+  'photos/world/thumbs/snowdon.jpg', 'photos/world/thumbs/tao.jpg', 'photos/world/thumbs/taormina.jpg',
+  'photos/world/thumbs/ubud.jpg', 'photos/world/thumbs/yao-yai.jpg', 'photos/world/thumbs/zakopane.jpg',
 ];
 
 // 'reload' skips the browser's own cache, so a new version never stores yesterday's files

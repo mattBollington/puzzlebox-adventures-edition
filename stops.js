@@ -1,4 +1,4 @@
-// The journey: 33 stops in travelling order, split into 8 legs. Photographers and licences are in credits.js,
+// The journey: 34 stops in travelling order, split into 8 legs. Photographers and licences are in credits.js,
 // which is made by the photo script, so this file only holds the words and the places.
 // To add another collection later: give its scenes their own set name in Art.scenes and add a card for it in renderHome (ui.js).
 
@@ -13,7 +13,7 @@ const LEGS=[
     names:[['SPAIN',40,-4,'big'],['POLAND',52.3,19.2,'big'],['FRANCE',46.8,2.3,'land'],['ALGERIA',29.5,3,'land'],['Atlantic Ocean',37.5,-15.5,'sea'],['Mediterranean Sea',35.1,18.4,'sea']]},
   {from:'bangkok',name:'Thailand',when:'Bangkok and six days of islands',view:'thailand',c:'#7a3fc4',shape:'hex',
     names:[['THAILAND',14.2,102.2,'big'],['MYANMAR',13.6,98.3,'land'],['CAMBODIA',12.6,104.2,'land'],['Andaman Sea',10.2,96.9,'sea'],['Gulf of Thailand',10.6,101.6,'sea']]},
-  {from:'hurghada',name:'Red Sea to the Maldives',when:'Egypt, Portugal and the Indian Ocean',view:'egypt',c:'#a82f63',shape:'triangle',
+  {from:'hurghada',name:'Red Sea to the Maldives',when:'Egypt, Portugal, Wales and the Indian Ocean',view:'egypt',c:'#a82f63',shape:'triangle',
     names:[['EGYPT',27.6,28.6,'big'],['PORTUGAL',41.6,-12.4,'land'],['INDIA',22,78.5,'land'],['SAUDI ARABIA',23.6,45.5,'land'],['Arabian Sea',13.5,63.5,'sea'],['Atlantic Ocean',31.5,-13.6,'sea']]},
   {from:'ubud',name:'Bali',when:'Rice terraces, beaches and a volcano',view:'bali',c:'#1b7390',shape:'star',
     names:[['BALI',-8.37,115.08,'big'],['Bali Sea',-8.02,115.05,'sea'],['Indian Ocean',-8.98,114.85,'sea'],['Lombok Strait',-8.5,115.79,'sea']]},
@@ -118,6 +118,10 @@ const STOPS=[
     "Faro is the most southerly city on the Portuguese mainland, and the capital of the Algarve.",
     "Behind the Carmo church is a small chapel lined with bones and more than 1,000 skulls, finished in 1816.",
     "In the 1590s the Earl of Essex raided the city and carried off the bishop's library. The books ended up in Oxford."]},
+  {id:'snowdon',name:'Mount Snowdon',short:'Snowdon',at:[53.0685,-4.0763],place:'Snowdon (Yr Wyddfa), Eryri',country:'Wales',about:'Crib Goch and the lakes, from near the top',facts:[
+    "Snowdon is 1,085 metres high, the highest mountain in Wales. Its Welsh name, Yr Wyddfa, means a burial mound.",
+    "In legend it's the grave of Rhita Gawr, a giant with a cloak made of kings' beards. King Arthur killed him when he came for Arthur's beard.",
+    "The team that first climbed Everest, in 1953, trained here the winter before. Their base was the Pen-y-Gwryd hotel, just below the mountain."]},
   {id:'maldives',name:'The Maldives',short:'Maldives',at:[4.18,73.51],place:'The Maldives',country:'Maldives',about:'Nearly 1,200 islands, all of them tiny',facts:[
     "The Maldives is the lowest country in the world. Its highest natural point is only 2.4 metres above the sea.",
     "It has 1,192 coral islands, in 26 rings called atolls.",

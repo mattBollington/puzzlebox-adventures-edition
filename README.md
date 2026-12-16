@@ -1,8 +1,8 @@
 # Puzzle Box: Adventures Edition
 
-A journey around the world in 33 jigsaws, on a walnut table in your browser. Drag pieces out of the box, pinch to zoom, join pieces together and snap them onto the board, from 12 pieces up to 1,000. Awards, gentle wooden click sounds and colour-blind friendly picture modes.
+A journey around the world in 34 jigsaws, on a walnut table in your browser. Drag pieces out of the box, pinch to zoom, join pieces together and snap them onto the board, from 12 pieces up to 1,000. Awards, gentle wooden click sounds and colour-blind friendly picture modes.
 
-- **Around the world:** starts in Kcynia in Poland, then Milton Keynes, Paris, Cornwall, Italy, the Canaries, the Tatra mountains, Thailand, Egypt, Portugal, the Maldives, Bali and the dragon islands, and ends on Fuerteventura. Finish a stop at any size to open the next one.
+- **Around the world:** starts in Kcynia in Poland, then Milton Keynes, Paris, Cornwall, Italy, the Canaries, the Tatra mountains, Thailand, Egypt, Portugal, Mount Snowdon in Wales, the Maldives, Bali and the dragon islands, and ends on Fuerteventura. Finish a stop at any size to open the next one.
 - **A map for every leg:** every stop has its pin. Each leg has its own pin shape as well as its own colour.
 - **Postcards:** finish a puzzle and the board lifts off the table and turns over: the picture, a little map and three facts about the place. Finished stops can show their postcard again.
 - **Turning pieces:** an optional harder mode for any puzzle. Pieces start turned; tap one to turn it.
@@ -40,6 +40,7 @@ Every photograph is free to share, from Wikimedia Commons or Flickr; each links 
 | Hurghada | [Makadi Bay, near Hurghada](https://commons.wikimedia.org/wiki/File:Unterwasserwelt_im_Roten_Meer,_%C3%84gypten_DSCF4057WI.jpg) | Kora27 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Valley of the Kings | [Valley of the Kings, Luxor](https://commons.wikimedia.org/wiki/File:KV9_Tomb_of_Ramses_V-VI_Burial_chamber_DSC01655.jpg) | Nova13 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Faro | [Faro, the Algarve](https://commons.wikimedia.org/wiki/File:Anchored_small_boats,_Ria_Formosa,_Faro,_Portugal_julesvernex2.jpg) | Jules Verne Times Two | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Mount Snowdon | [Snowdon (Yr Wyddfa), Eryri](https://commons.wikimedia.org/wiki/File:Yr_Wyddfa_towards_Llyn_Llydaw_Crib_Goch_2019_01.jpg) | Julian Herzog | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | The Maldives | [The Maldives](https://commons.wikimedia.org/wiki/File:Felidhoo,_Maldives_%28Unsplash%29.jpg) | Ahmed Saffu | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | Ubud | [Tegallalang, near Ubud, Bali](https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | Geger Beach | [Geger Beach, Bali](https://www.flickr.com/photos/anniemole/5099983520/) | Annie Mole | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
