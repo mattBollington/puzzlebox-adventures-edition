@@ -66,6 +66,11 @@ svg{display:block}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-bottom:30px}
 .mode{position:relative;display:block;width:100%;min-height:clamp(220px,38vh,340px);border-radius:20px;overflow:hidden;text-align:left;color:#fff;box-shadow:0 10px 30px #0007;border:3px solid #fff8ec;padding:0}
 @media (min-width:700px) and (min-height:560px){.mode{min-height:min(58vh,560px)}}
+.modes .fam{min-height:clamp(150px,24vh,220px)}
+@media (min-width:700px){.modes{grid-template-columns:1fr 1fr}.modes .mode:first-child{grid-column:1/-1}}
+.fam.shut{background:repeating-linear-gradient(45deg,#0000 0 14px,#ffffff12 14px 28px),linear-gradient(135deg,var(--c),#241912)}
+.fam .flock{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#fff8ec;color:#241912;display:grid;place-items:center;box-shadow:0 4px 14px #0006}
+.fam .flock svg{width:32px;height:32px}
 .mode canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mode .mtxt{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(#0000,#000000c0 45%);display:grid;gap:4px}
 .mode b{font:600 26px Fredoka,sans-serif;text-shadow:0 2px 0 #0008}
@@ -100,6 +105,8 @@ svg{display:block}
 .pc-photo{grid-area:photo} .pc-text{grid-area:text} .pc-where{grid-area:where}
 .pc-photo{background:#fff;padding:8px 8px 10px;box-shadow:0 4px 14px #0003;transform:rotate(-1.5deg);border-radius:2px}
 .pc-photo canvas{display:block;width:100%}
+.pc-photo.tall{width:min(100%,44vh);min-width:min(100%,200px);justify-self:center}
+.pc-body.nomap{grid-template-areas:'photo' 'text'}
 .pc-where{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
 .pc-where canvas{display:block;width:100%;border-radius:8px;border:2px solid #6b503855}
 .pc-where p{display:flex;align-items:center;gap:5px;margin:0;font-weight:800}
@@ -110,7 +117,7 @@ svg{display:block}
 .pc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px -20px -16px;padding:10px 20px 16px;position:sticky;bottom:-16px;background:linear-gradient(#f3e6cc00,#f3e6cc 14px)}
 .pc-btns .go{margin-top:0}
 .go.pcopen{margin:2px 0 12px;font-size:16px}
-@media (min-width:620px){ .pc-body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:'photo text' 'where text';align-items:start} .pc-where{display:block} .pc-where p{margin-top:6px} }
+@media (min-width:620px){ .pc-body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:'photo text' 'where text';align-items:start} .pc-body.nomap{grid-template-areas:'photo text'} .pc-body:not(.nomap):has(.tall){grid-template-areas:'photo text' 'photo where';grid-template-rows:auto 1fr} .pc-where{display:block} .pc-where p{margin-top:6px} }
 @media (max-width:420px){ .pc-back{padding:14px 14px 12px} .pc-btns{margin:12px -14px -12px;padding:10px 14px 12px;bottom:-12px} .pc-text li{font-size:15px;line-height:1.45} }
 @media (orientation:landscape) and (max-height:560px){ .pc-back{padding:12px 16px} .pc-top{margin-bottom:8px;padding-bottom:6px} .pc-stamp{width:76px;height:58px} .pc-text li{font-size:15px} .pc-btns{margin:10px -16px -12px;padding:8px 16px 12px;bottom:-12px} }
 /* phone on its side: map on the left at the screen's height, era buttons beside it */
@@ -289,6 +296,10 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 .stats span{font-size:13px;color:var(--mute);font-weight:700}
 .newach{display:grid;gap:8px;margin-top:8px}
 .done-img{width:100%;border-radius:14px;box-shadow:0 6px 20px #0004}
+.preview.tall{aspect-ratio:3/4}
+.sheet>.preview.tall,.sheet>.done-img.tall{width:auto;max-width:100%;max-height:min(46vh,420px);justify-self:center;margin-left:auto;margin-right:auto;display:block}
+.pwrow{display:grid;gap:10px;margin-top:6px} .pwrow .go{margin-top:4px} .pwrow .go[disabled]{opacity:.6}
+.pwmsg{min-height:1.4em;margin:0;font-weight:800;color:#9c1f1b}
 #toasts{position:fixed;left:50%;top:calc(70px + var(--safe-t));transform:translateX(-50%);display:grid;gap:8px;z-index:30;pointer-events:none;width:min(92vw,380px)}
 .toast{background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;box-shadow:0 10px 30px #0008;animation:tin .4s ease-out}
 .toast b{font:600 17px Fredoka,sans-serif;display:block}
@@ -320,7 +331,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
    </div>
    <div id="cont"></div>
   </div>
-  <div class="sec"><h2>Your journey</h2></div>
+  <div class="sec"><h2>Collections</h2></div>
   <div id="modes" class="modes"></div>
   <p class="foot">Your progress is saved in this browser on this device.</p>
  </div>
@@ -328,12 +339,12 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 
 <div id="journey" class="screen scroll" hidden>
  <div class="wrap narrow">
-  <header class="subtop"><button class="hbtn" id="jBack" aria-label="Back to home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1>Around the world</h1><p id="jCount"></p></div></header>
-  <p class="note">From a small town in Poland to the dragons of Komodo and on to one last island. Finish each stop, at any size, to open the next one.</p>
-  <div class="jmap"><canvas id="jMap" role="img" aria-label="Map of the journey with its stops pinned. The list below has every stop."></canvas><div class="legend" id="jLegend"></div></div>
+  <header class="subtop"><button class="hbtn" id="jBack" aria-label="Back to home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1 id="jTitle">Around the world</h1><p id="jCount"></p></div></header>
+  <p class="note" id="jNote"></p>
+  <div class="jmap" id="jMapBox"><canvas id="jMap" role="img" aria-label="Map with every place in this collection pinned. The list below has them all."></canvas><div class="legend" id="jLegend"></div></div>
   <div class="bar jbar"><i id="jFill"></i></div>
   <div id="trailWrap"></div>
-  <p class="foot">Bon voyage · Szerokiej drogi · Buon viaggio · Selamat jalan</p>
+  <p class="foot" id="jFoot"></p>
  </div>
 </div>
 
@@ -379,6 +390,8 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 <script src="stops.js"></script>
 <script src="mapdata.js"></script>
 <script src="map.js"></script>
+<script src="family.js"></script>
+<script src="collections.js"></script>
 <script src="postcards.js"></script>
 <script src="engine.js"></script>
 <script src="core.js"></script>

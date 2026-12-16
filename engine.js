@@ -21,7 +21,7 @@ function trace(path,pts,ox,oy){ if(pts.length===2){ path.lineTo(pts[1][0]-ox,pts
 
 E.build=function(o){
   // huge puzzles (over 300 pieces) use a picture up to 4096 pixels across: as sharp as phones allow
-  const {cols,rows,seed}=o, big=cols*rows>300, S=big?Math.floor(Math.min(100,4096/cols,4096/rows)):Math.floor(Math.min(2000/cols,1500/rows,260)), W=cols*S, H=rows*S, r=Art.rng(seed);
+  const {cols,rows,seed}=o, big=cols*rows>300, S=big?Math.floor(Math.min(100,4096/cols,4096/rows)):Math.floor(cols>=rows?Math.min(2000/cols,1500/rows,260):Math.min(1500/cols,2000/rows,260)), W=cols*S, H=rows*S, r=Art.rng(seed);
   const img=Art.render(o.scene,W,H);
   const Hs=[],Vs=[]; const rnd=()=>({t:r()<.5?1:-1,jc:(r()-.5)*.12,jh:.88+r()*.22});
   for(let y=1;y<rows;y++){ Hs[y]=[]; for(let x=0;x<cols;x++){ const e=rnd(); Hs[y][x]=edgePts(x*S,y*S,(x+1)*S,y*S,e.t,e.jc,e.jh); } }

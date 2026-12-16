@@ -1,6 +1,6 @@
 // The journey: 34 stops in travelling order, split into 8 legs. Photographers and licences are in credits.js,
 // which is made by the photo script, so this file only holds the words and the places.
-// To add another collection later: give its scenes their own set name in Art.scenes and add a card for it in renderHome (ui.js).
+// The other collections are in collections.js.
 
 // each leg starts at a stop, has its own map close-up (view, in mapdata.js), colour and pin shape
 // names: labels on the map, as [words, latitude, longitude, kind]

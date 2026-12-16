@@ -3,6 +3,7 @@
 A journey around the world in 34 jigsaws, on a walnut table in your browser. Drag pieces out of the box, pinch to zoom, join pieces together and snap them onto the board, from 12 pieces up to 1,000. Awards, gentle wooden click sounds and colour-blind friendly picture modes.
 
 - **Around the world:** starts in Kcynia in Poland, then Milton Keynes, Paris, Cornwall, Italy, the Canaries, the Tatra mountains, Thailand, Egypt, Portugal, Mount Snowdon in Wales, the Maldives, Bali and the dragon islands, and ends on Fuerteventura. Finish a stop at any size to open the next one.
+- **Four family collections** open as you level up. Their pictures and words are private: they are stored encrypted here, and the game asks for a password before it can show them.
 - **A map for every leg:** every stop has its pin. Each leg has its own pin shape as well as its own colour.
 - **Postcards:** finish a puzzle and the board lifts off the table and turns over: the picture, a little map and three facts about the place. Finished stops can show their postcard again.
 - **Turning pieces:** an optional harder mode for any puzzle. Pieces start turned; tap one to turn it.
@@ -14,7 +15,7 @@ The Cornish game it grew from: [Puzzle Box](https://github.com/mattBollington/pu
 
 ## Picture credits
 
-Every photograph is free to share, from Wikimedia Commons or Flickr; each links to its source page. All of them were cropped to fit the board and saved at smaller sizes. The changed copies of CC BY-SA photographs are shared under the same licence as the original.
+Every photograph in Around the world is free to share, from Wikimedia Commons or Flickr; each links to its source page. All of them were cropped to fit the board and saved at smaller sizes. The changed copies of CC BY-SA photographs are shared under the same licence as the original.
 
 | Stop | Picture | By | Licence |
 | --- | --- | --- | --- |

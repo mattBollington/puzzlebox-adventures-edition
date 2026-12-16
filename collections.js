@@ -1,0 +1,44 @@
+// The collections on the home screen. Around the world is open from the start. The four family ones open at a level,
+// and need the family password once on each device, because this website is public and their photos are not.
+const COLS=[
+  {id:'world',name:'Around the world',lvl:1,one:'stop',many:'stops',legs:LEGS,names:ALLNAMES,note:'From a small town in Poland to the dragons of Komodo and on to one last island. Finish each stop, at any size, to open the next one.',foot:'Bon voyage · Szerokiej drogi · Buon viaggio · Selamat jalan'},
+  {id:'momma',name:'Yo Momma',lvl:3,c:'#a82f63',shape:'heart'},
+  {id:'bruv',name:'Bruv',lvl:5,c:'#1b7390',shape:'hex'},
+  {id:'edyster',name:'Edyster In Law',lvl:8,c:'#7a3fc4',shape:'star'},
+  {id:'beauty',name:'Beauty and the Beast',lvl:11,c:'#b3261e',shape:'diamond'}];
+COLS.slice(1).forEach(c=>Object.assign(c,{family:true,one:'picture',many:'pictures',n:FAMILY.sets[c.id].n,legs:null,foot:'Made with love'}));
+const colById=id=>COLS.find(c=>c.id===id), colOf=s=>colById(s.set), listOf=c=>Art.inSet(c.id);
+let curCol=COLS[0]; // the collection on the journey screen
+
+// the family photos: opening them with the password, and keeping them on this device
+const Family=(()=>{
+  const SAVED='puzzlebox-adventures-family', STORE='pbadventures-family', DIR='photos/family/', S=window.crypto&&crypto.subtle, enc=new TextEncoder();
+  const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), to64=u=>btoa(String.fromCharCode(...u));
+  const unseal=async(key,u,name)=>new Uint8Array(await S.decrypt({name:'AES-GCM',iv:u.subarray(0,12),additionalData:enc.encode(name)},key,u.subarray(12)));
+  let key=null, names=null;
+  // files are kept, still scrambled, in a store of their own, so they work offline and survive updates of the game
+  const bytes=async name=>{ const url=new URL(DIR+name,location.href).href, box=window.caches?await caches.open(STORE).catch(()=>null):null;
+    let r=box&&await box.match(url); if(!r){ r=await fetch(url); if(!r.ok) throw new Error('Could not load '+name); if(box) await box.put(url,r.clone()).catch(()=>{}); }
+    return new Uint8Array(await r.arrayBuffer()); };
+  const picture=async name=>{ const u=await bytes(name); return new Blob([await unseal(key,u,name)],{type:'image/webp'}); };
+  async function load(raw){ const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']), keep=new Set();
+    const packs=await Promise.all(Object.entries(FAMILY.sets).map(async([id,f])=>{ const u=await unseal(k,await bytes(f.pack),f.pack), n=new DataView(u.buffer,u.byteOffset).getUint32(0,true);
+      keep.add(f.pack); return [id,JSON.parse(new TextDecoder().decode(u.subarray(4,4+n))),u.subarray(4+n)]; }));
+    key=k; packs.forEach(([id,d,thumbs])=>{ const c=colById(id); c.legs=d.legs; c.cover=d.cover; d.stops.forEach(s=>keep.add(s.file));
+      Art.addFamily(id,d.stops,s=>new Blob([thumbs.subarray(s.t[0],s.t[0]+s.t[1])],{type:'image/webp'}),s=>picture(s.file)); });
+    names=keep; tidy(); }
+  // drop saved copies of pictures that are no longer in the game
+  const tidy=()=>window.caches&&caches.open(STORE).then(async b=>{ for(const q of await b.keys()) if(!names.has(q.url.split('/').pop())) b.delete(q); }).catch(()=>{});
+  const saved=()=>{ try{ return localStorage.getItem(SAVED); }catch(_){ return null; } };
+  return {
+    get ready(){ return !!key; }, get known(){ return !!saved(); },
+    // true: opened. false: wrong password. An error means the pictures could not be fetched
+    async open(words){ if(!S) throw new Error('no crypto'); words=words.toLowerCase().replace(/[^a-z]+/g,' ').trim(); if(!words) return false; let raw;
+      const base=await S.importKey('raw',enc.encode(words),'PBKDF2',false,['deriveKey']), k=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un64(FAMILY.salt),iterations:FAMILY.rounds},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      try{ raw=await unseal(k,un64(FAMILY.key),'key'); }catch(_){ return false; }
+      await load(raw); try{ localStorage.setItem(SAVED,to64(raw)); }catch(_){} return true; },
+    // on later visits the device remembers, so nobody has to type it again
+    async resume(){ const s=saved(); if(!s||!S) return false; try{ await load(un64(s)); return true; }catch(e){ if(e&&e.name==='OperationError') try{ localStorage.removeItem(SAVED); }catch(_){} return false; } },
+    async forget(){ try{ localStorage.removeItem(SAVED); }catch(_){} if(window.caches) await caches.delete(STORE).catch(()=>{}); }
+  };
+})();

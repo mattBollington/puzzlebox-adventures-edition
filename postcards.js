@@ -6,7 +6,7 @@
 // opt.img: the picture (image or canvas). opt.from: the board's rectangle on screen {x,y,w,h}, frame included, to lift it from.
 // opt.frame: the board's wooden frame as a share of the picture's width. opt.go: the main button's words. opt.done: called after it closes.
 function showPostcard(s,opt={}){
-  const st=Art.inSet('world'), i=st.indexOf(s), e=LEGS[legOfStops(st)[i]], where=s.place.includes(s.country)||s.country==='Maldives'?s.place:s.place+', '+s.country;
+  const col=colOf(s), st=listOf(col), i=st.indexOf(s), e=col.legs[legOfStops(st,col.legs)[i]], where=!s.place?'':col.family||s.place.includes(s.country)||s.country==='Maldives'?s.place:s.place+', '+s.country, tall=opt.img.height>opt.img.width;
   const rm=document.documentElement.classList.contains('rm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const img=opt.img, back=document.activeElement;
   const ov=document.createElement('div'); ov.className='pc'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Postcard from '+s.name);
@@ -14,12 +14,12 @@ function showPostcard(s,opt={}){
     <button class="pc-front" id="pcFront" aria-label="Turn the postcard over"><canvas id="pcF"></canvas><span class="pc-hint" hidden>Tap to turn over</span></button>
     <div class="pc-back" id="pcBack" hidden>
       <div class="pc-top">
-        <div><p class="pc-kick">Stop ${i+1} of ${st.length} · ${esc(e.name)}</p><h2>${esc(s.name)}</h2><p class="pc-by">Photograph by ${esc(s.by)}</p></div>
-        <div class="pc-stamp" aria-hidden="true" style="--c:${e.c}">${pinIcon(e,30)}<span>${esc(s.country)}</span></div>
+        <div><p class="pc-kick">${col.family?'Picture':'Stop'} ${i+1} of ${st.length} · ${esc(col.family?col.name:e.name)}</p><h2>${esc(s.name)}</h2><p class="pc-by">${col.family?esc(s.when||s.about):'Photograph by '+esc(s.by)}</p></div>
+        <div class="pc-stamp" aria-hidden="true" style="--c:${e.c}">${pinIcon(e,30)}<span>${esc(s.country||'Family')}</span></div>
       </div>
-      <div class="pc-body">
-        <div class="pc-photo"><canvas id="pcB" role="img" aria-label="${esc(s.name)}"></canvas></div>
-        <div class="pc-where"><canvas id="pcL" role="img" aria-label="Map with ${esc(s.name)} marked"></canvas><p><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="${e.c}"/></svg>${esc(where)}</p></div>
+      <div class="pc-body${where?'':' nomap'}">
+        <div class="pc-photo${tall?' tall':''}"><canvas id="pcB" role="img" aria-label="${esc(s.name)}"></canvas></div>
+        ${where?`<div class="pc-where"><canvas id="pcL" role="img" aria-label="Map with ${esc(s.name)} marked"></canvas><p><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="${e.c}"/></svg>${esc(where)}</p></div>`:''}
         <div class="pc-text"><ul>${s.facts.map(f=>`<li style="--c:${e.c}">${esc(f)}</li>`).join('')}</ul></div>
       </div>
       <div class="pc-btns"><button class="go alt" id="pcTurn">Turn over</button><button class="go" id="pcGo">${esc(opt.go||'Continue')}</button></div>
@@ -31,7 +31,7 @@ function showPostcard(s,opt={}){
   const dpr=Math.min(2,devicePixelRatio||1), F=ov.querySelector('#pcF'); F.width=fw*dpr; F.height=fh*dpr; F.style.width=fw+'px'; F.style.height=fh+'px'; F.getContext('2d').drawImage(img,0,0,F.width,F.height);
   front.style.padding=fr+'px';
   let showingBack=false, busy=false;
-  const drawBack=()=>{ const B=ov.querySelector('#pcB'), w=B.clientWidth||300, h=Math.round(w/a); B.style.height=h+'px'; B.width=w*dpr; B.height=h*dpr; B.getContext('2d').drawImage(img,0,0,B.width,B.height); drawLocator(ov.querySelector('#pcL'),s,e); };
+  const drawBack=()=>{ const B=ov.querySelector('#pcB'), w=B.clientWidth||300, h=Math.round(w/a); B.style.height=h+'px'; B.width=w*dpr; B.height=h*dpr; B.getContext('2d').drawImage(img,0,0,B.width,B.height); if(where) drawLocator(ov.querySelector('#pcL'),s,e); };
   const side=b=>{ showingBack=b; front.hidden=b; backEl.hidden=!b; if(b){ drawBack(); hint.hidden=true; } else hint.hidden=false; };
   const anim=(kf,ms,ease)=>{ const an=card.animate(kf,{duration:ms,easing:ease,fill:'forwards'}); return an.finished.then(()=>{ card.style.transform=kf[kf.length-1].transform; an.cancel(); }); };
   const PS='perspective(1600px) ';

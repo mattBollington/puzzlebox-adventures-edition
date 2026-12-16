@@ -6,7 +6,9 @@ const SIZES=[{n:12,c:4,r:3,lvl:1,name:'Cosy'},{n:24,c:6,r:4,lvl:1,name:'Easy'},{
   {n:500,c:25,r:20,lvl:10,name:'Grand'},{n:1000,c:37,r:27,lvl:10,name:'Thousand'}];
 // puzzles over BIG pieces use the sharp copy of the photo, and a size is only offered if each piece gets about 23 pixels of it
 const BIG=300, TIP=250;
-const sizeFits=(s,z)=>z.n<=BIG||(!!s.hiW&&Math.min(s.hiW/z.c,s.hiH/z.r)>=23);
+// upright photos get upright boards: the same sizes, turned on their side
+const gridOf=(s,z)=>s.tall?[z.r,z.c]:[z.c,z.r];
+const sizeFits=(s,z)=>{ const [c,r]=gridOf(s,z); return z.n<=BIG||(!!s.hiW&&Math.min(s.hiW/c,s.hiH/r)>=23); };
 const nf=n=>Number(n).toLocaleString('en-GB');
 const savedPlaced=sv=>sv.pl??sv.pieces.filter(p=>p[2]&1).length;
 const TITLES=['Beginner','Sorter','Edge finder','Puzzler','Table regular','Pattern spotter','Patient hands','Picture maker','Jigsaw sage','Grand puzzler'];
@@ -42,6 +44,7 @@ const ACH=[
   {id:'fire',name:'Playing with fire',d:'Finish both volcanoes, Mount Etna and Mount Batur',sh:'star',ic:'flame',c:'#e07b1a',goal:2,st:'fire'},
   {id:'dragon',name:'Here be dragons',d:'Finish Komodo Island',sh:'star',ic:'star',c:'#e07b1a',goal:1,st:'dragon'},
   {id:'tour',name:'World tour',d:'Finish every stop on the journey',sh:'hex',ic:'globe',c:'#b8860b',goal:JOURNEY.length,st:'stops'},
+  ...[['momma','Momma knows best','heart'],['bruv','Safe, bruv','star'],['edyster','Law and order','star'],['beauty','Happily ever after','heart']].map(([id,name],i)=>({id:'fam-'+id,name,d:'Finish every picture in '+colById(id).name,sh:i%2?'star':'shield',ic:'camera',c:colById(id).c,goal:colById(id).n,st:'col-'+id})),
   {id:'owl',name:'Night owl',d:'Finish a puzzle between midnight and 5am',sh:'round',ic:'moon',c:'#2f6fde'},
   {id:'lvl5',name:'Seasoned',d:'Reach level 5',sh:'hex',ic:'peak',c:'#1f8a7a',goal:5,st:'level'},
   {id:'lvl10',name:'Master of the box',d:'Reach level 10',sh:'hex',ic:'peak',c:'#1f8a7a',goal:10,st:'level'}];
@@ -69,7 +72,7 @@ const doneAny=id=>Object.keys(prof.done).some(k=>k.startsWith(id+':'));
 const savedFor=id=>Object.keys(prof.saves).filter(k=>k.startsWith(id+':'));
 // a stop opens once the one before it is finished; a stop you have already finished always stays open,
 // so stops added to the journey later never lock what you have done
-function stopOpen(id){ const i=JOURNEY.findIndex(s=>s.id===id); return i<=0||doneAny(id)||doneAny(JOURNEY[i-1].id); }
+function stopOpen(id){ const l=listOf(colOf(Art.byId(id))), i=l.findIndex(s=>s.id===id); return i<=0||doneAny(id)||doneAny(l[i-1].id); }
 
 // ---------- sound: everything is synthesised, no audio files ----------
 let muted=false;
@@ -112,12 +115,12 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!$('modal').hidden) clo
 const head=(t,sub)=>`<div class="shead"><div><h2>${t}</h2>${sub?`<p class="sub">${sub}</p>`:''}</div><button class="x" aria-label="Close">${svgX}</button></div>`;
 function show(id){ ['home','journey','play'].forEach(s=>{ $(s).hidden=s!==id; }); }
 // draw a scene's 4:3 thumbnail into any canvas, waiting for photo thumbnails to arrive
-function drawThumb(c,id,w=480,h=360){ c.width=w; c.height=h; const g=c.getContext('2d'), put=t=>{ if(c.width===w&&c.height===h&&c.dataset.big!==id) g.drawImage(t,0,0,w,h); };
-  const t=Art.thumb(id); if(t){ put(t); return; } g.fillStyle='#cbbba5'; g.fillRect(0,0,w,h); Art.loadThumb(id).then(()=>{ const t2=Art.thumb(id); if(t2) put(t2); }).catch(()=>{}); }
+function drawThumb(c,id,w=480,h=360,whole=false){ c.width=w; c.height=h; const g=c.getContext('2d'), put=t=>{ if(c.width===w&&c.height===h&&c.dataset.big!==id) g.drawImage(t,0,0,w,h); };
+  const t=Art.thumb(id,whole); if(t){ put(t); return; } g.fillStyle='#cbbba5'; g.fillRect(0,0,w,h); Art.loadThumb(id).then(()=>{ const t2=Art.thumb(id,whole); if(t2) put(t2); }).catch(()=>{}); }
 
 // ---------- awards ----------
 const doneOf=list=>list.filter(s=>doneAny(s.id)).length;
-function statOf(k){ if(k==='stops') return doneOf(JOURNEY); if(k.startsWith('leg')) return doneOf(legStops(+k.slice(3))); if(k==='fire') return ['etna','batur'].filter(doneAny).length; if(k==='dragon') return doneAny('komodo')?1:0;
+function statOf(k){ if(k==='stops') return doneOf(JOURNEY); if(k.startsWith('col-')) return new Set(Object.keys(prof.done).map(d=>d.split(':')[0]).filter(d=>d.startsWith('f-'+k.slice(4)+'-'))).size; if(k.startsWith('leg')) return doneOf(legStops(+k.slice(3))); if(k==='fire') return ['etna','batur'].filter(doneAny).length; if(k==='dragon') return doneAny('komodo')?1:0;
   return k==='level'?level():prof.stats[k]||0; }
 function award(id,quiet){ if(prof.ach[id]) return; prof.ach[id]=Date.now(); const a=ACH.find(a=>a.id===id); if(quiet) return a; Snd.award(); buzz(20);
   toast(`${medal(a,44)}<div><b>${esc(a.name)}</b><small>Award earned · ${esc(a.d)}</small></div>`); return a; }
@@ -127,7 +130,7 @@ let lockTimes=[];
 // ---------- play ----------
 let filter='all', prevPlaced=null, lastT=performance.now();
 async function play(sid,n,rot,from){
-  const z=SIZES.find(z=>z.n===n), key=K(sid,n,rot), sc=Art.byId(sid); if(!sc||!z) return;
+  const z=SIZES.find(z=>z.n===n), key=K(sid,n,rot), sc=Art.byId(sid); if(!sc||!z) return; curCol=colOf(sc);
   cur={key,scene:sid,size:z,rot:!!rot,from:from||(cur&&cur.from)||'journey'};
   show('play'); closeModal(); $('box').classList.remove('open'); $('box').classList.toggle('min',!!prof.settings.boxMin); minLabel(); $('boxToggle').setAttribute('aria-expanded','false');
   $('tray').replaceChildren(); $('pCount').textContent=''; $('pFill').style.width='0'; $('boxCount').textContent='…'; $('lid').getContext('2d').clearRect(0,0,116,88);
@@ -135,7 +138,7 @@ async function play(sid,n,rot,from){
   Engine.clear(); applySettings();
   try{ await Art.load(sid,n>BIG); }catch(_){ hint('This picture could not be loaded. Check your connection and try again.'); return; }
   await new Promise(r=>setTimeout(r,30)); if(!cur||cur.key!==key) return;
-  const sv=prof.saves[key]; Engine.start(sv||{scene:sid,cols:z.c,rows:z.r,seed:(Math.random()*1e9)|0,rotate:!!rot});
+  const sv=prof.saves[key]; const [cols,rows]=gridOf(sc,z); Engine.start(sv||{scene:sid,cols,rows,seed:(Math.random()*1e9)|0,rotate:!!rot});
   drawThumb($('lid'),sid,116,88); $('bSpill').textContent=n>BIG?`Tip out ${TIP}`:'Tip out';
   $('bGhost').setAttribute('aria-pressed',String(Engine.opts.ghost)); if(Engine.opts.ghost) Engine.get().ghostUsed=true;
   prevPlaced=Engine.get().placed; measure(); Engine.fit(!!sv); renderTray(); hud(); lastT=performance.now();
@@ -215,20 +218,20 @@ Engine.on.complete=()=>{ const P=Engine.get(), n=P.pieces.length, nn=cur.size.n,
   if(new Date().getHours()<5) add('owl'); ACH.forEach(a=>{ if(a.goal&&statOf(a.st)>=a.goal) add(a.id); });
   save(true); Snd.done(); buzz(40);
   const after=level(); let next=null, nextLabel='';
-  const nx=JOURNEY[JOURNEY.indexOf(sc)+1]; if(nx){ next=()=>play(nx.id,n,cur.rot,'journey'); nextLabel='Next stop: '+nx.short; }
+  const col=colOf(sc), all=listOf(col), nx=all[all.indexOf(sc)+1]; if(nx){ next=()=>play(nx.id,n,cur.rot,'journey'); nextLabel=`Next ${col.one}: ${nx.short}`; }
   const finish=()=>{ openModal(`${head('Puzzle complete',esc(sc.name)+' · '+nf(nn)+' pieces'+(P.rotate?' · turning':''))}<canvas class="done-img" id="doneImg"></canvas>
     <div class="stats"><div><b>${fmt(ms)}</b><span>Time</span></div><div><b>${nf(nn)}</b><span>Pieces</span></div><div><b>+${nf(xp)}</b><span>XP earned</span></div></div>
     <div class="achs">${lines.map(([t,v])=>`<div class="ach line"><p>${t}</p><em>+${nf(v)} XP</em></div>`).join('')}</div>
     ${after>before?`<div class="ach" style="margin-top:10px;border-color:var(--blue)">${medal({sh:'hex',ic:'peak',c:'#2f6fde'})}<div><h3>Level ${after} reached</h3><p>${esc(unlockText(before,after))}</p></div></div>`:''}
     ${earned.length?`<h3 style="margin:16px 0 8px">Awards earned</h3><div class="newach">${earned.map(a=>`<div class="ach">${medal(a)}<div><h3>${esc(a.name)}</h3><p>${esc(a.d)}</p></div></div>`).join('')}</div>`:''}
-    <div class="row2">${next?`<button class="go" id="bNext">${esc(nextLabel)}</button>`:''}<button class="go alt" id="bHome" ${next?'':'style="grid-column:span 2"'}>Back to the journey</button></div>`,'Puzzle complete');
-  const di=$('doneImg'); di.width=P.W; di.height=P.H; di.getContext('2d').drawImage(P.img,0,0);
+    <div class="row2">${next?`<button class="go" id="bNext">${esc(nextLabel)}</button>`:''}<button class="go alt" id="bHome" ${next?'':'style="grid-column:span 2"'}>Back to ${col.family?'the collection':'the journey'}</button></div>`,'Puzzle complete');
+  const di=$('doneImg'); di.width=P.W; di.height=P.H; di.classList.toggle('tall',P.H>P.W); di.getContext('2d').drawImage(P.img,0,0);
   if(next) $('bNext').onclick=next; $('bHome').onclick=()=>{ closeModal(); leave(); }; };
   // lift the finished board off the table and turn it over to show its postcard first
   const r=$('table').getBoundingClientRect(), c=Engine.cam(), m=P.S*.22;
   setTimeout(()=>showPostcard(sc,{img:P.img,from:{x:r.left+c.x-m*c.z,y:r.top+c.y-m*c.z,w:(P.W+2*m)*c.z,h:(P.H+2*m)*c.z},frame:m/P.W,done:finish}),250);
 };
-function unlockText(a,b){ const u=[]; SIZES.forEach(z=>{ if(z.lvl>a&&z.lvl<=b) u.push(nf(z.n)+'-piece puzzles'); });
+function unlockText(a,b){ const u=COLS.filter(c=>c.lvl>a&&c.lvl<=b).map(c=>'the '+c.name+' collection'); SIZES.forEach(z=>{ if(z.lvl>a&&z.lvl<=b) u.push(nf(z.n)+'-piece puzzles'); });
   return u.length?'Unlocked: '+u.join(', '):'Keep going for bigger puzzles'; }
 
 setInterval(()=>{ const now=performance.now(), dt=now-lastT; lastT=now; if(!$('play').hidden&&document.visibilityState==='visible'&&$('modal').hidden&&Engine.get()){ Engine.tick(Math.min(dt,2000)); $('pTime').textContent=fmt(Engine.get().elapsed); } },1000);

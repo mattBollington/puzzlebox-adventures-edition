@@ -1,16 +1,17 @@
 // Offline support for the web version. Bump VERSION whenever you ship changes, and keep its pbadventures- beginning:
 // other games share this web address, so this one only ever clears its own old copies.
 // The full-size photographs are cached the first time each puzzle is played.
-const VERSION = 'pbadventures-20261216063055';
+// The family pictures look after themselves: collections.js keeps them, still scrambled, in pbadventures-family.
+const VERSION = 'pbadventures-20261216074240';
 const ASSETS = [
-  './', 'index.html', 'credits.js', 'art.js', 'stops.js', 'mapdata.js', 'map.js', 'postcards.js', 'engine.js',
-  'core.js', 'ui.js', 'manifest.webmanifest', 'fonts/fonts.css', 'fonts/fredoka-500.woff2',
-  'fonts/fredoka-600.woff2', 'fonts/nunito-400.woff2', 'fonts/nunito-600.woff2', 'fonts/nunito-700.woff2',
-  'fonts/nunito-800.woff2', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
-  'photos/world/thumbs/bangkok.jpg', 'photos/world/thumbs/batur.jpg', 'photos/world/thumbs/cornwall.jpg',
-  'photos/world/thumbs/etna.jpg', 'photos/world/thumbs/faro.jpg', 'photos/world/thumbs/florence.jpg',
-  'photos/world/thumbs/fuerteventura.jpg', 'photos/world/thumbs/geger.jpg',
-  'photos/world/thumbs/gran-canaria.jpg', 'photos/world/thumbs/hurghada.jpg',
+  './', 'index.html', 'credits.js', 'art.js', 'stops.js', 'mapdata.js', 'map.js', 'family.js', 'collections.js',
+  'postcards.js', 'engine.js', 'core.js', 'ui.js', 'manifest.webmanifest', 'fonts/fonts.css',
+  'fonts/fredoka-500.woff2', 'fonts/fredoka-600.woff2', 'fonts/nunito-400.woff2', 'fonts/nunito-600.woff2',
+  'fonts/nunito-700.woff2', 'fonts/nunito-800.woff2', 'icons/icon.svg', 'icons/icon-180.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'photos/world/thumbs/bangkok.jpg',
+  'photos/world/thumbs/batur.jpg', 'photos/world/thumbs/cornwall.jpg', 'photos/world/thumbs/etna.jpg',
+  'photos/world/thumbs/faro.jpg', 'photos/world/thumbs/florence.jpg', 'photos/world/thumbs/fuerteventura.jpg',
+  'photos/world/thumbs/geger.jpg', 'photos/world/thumbs/gran-canaria.jpg', 'photos/world/thumbs/hurghada.jpg',
   'photos/world/thumbs/jimbaran.jpg', 'photos/world/thumbs/kcynia.jpg', 'photos/world/thumbs/kings.jpg',
   'photos/world/thumbs/komodo.jpg', 'photos/world/thumbs/labuan-bajo.jpg', 'photos/world/thumbs/lombok.jpg',
   'photos/world/thumbs/maldives.jpg', 'photos/world/thumbs/milan.jpg', 'photos/world/thumbs/milton-keynes.jpg',
@@ -29,7 +30,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith('pbadventures-') && k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('pbadventures-') && k !== VERSION && k !== 'pbadventures-family').map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -40,7 +41,7 @@ self.addEventListener('activate', event => {
 const CODE = /(\/|\.html|\.js|\.css|\.webmanifest)$/;
 self.addEventListener('fetch', event => {
   const req = event.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/photos/family/')) return;
   const code = req.mode === 'navigate' || CODE.test(url.pathname);
   event.respondWith(caches.open(VERSION).then(cache => {
     const fresh = fetch(code ? new Request(url.href, { cache: 'no-cache' }) : req)

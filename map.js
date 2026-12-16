@@ -1,7 +1,7 @@
 // ---------- the journey map ----------
 // The journey is split into legs (LEGS in stops.js). Each leg has its own close-up, colour and pin shape, so legs read
 // without colour too. "All stops" shows every leg at once. The coastlines are in mapdata.js.
-const legOfStops=st=>{ let e=0; return st.map(s=>{ const k=LEGS.findIndex(x=>x.from===s.id); if(k>=0) e=k; return e; }); };
+const legOfStops=(st,L=LEGS)=>{ let e=0; return st.map(s=>{ const k=L.findIndex(x=>x.from===s.id); if(k>=0) e=k; return e; }); };
 
 // every pin shape as points on a circle of radius 1 (the circle and heart are drawn as curves)
 const ngon=(n,r,a0,r2)=>Array.from({length:r2?n*2:n},(_,i)=>{ const a=a0+i*Math.PI*2/(r2?n*2:n), k=r2&&i%2?r2:r; return [Math.cos(a)*k,Math.sin(a)*k]; });
@@ -30,9 +30,17 @@ function mapSetup(cv,v,fallback){ const m=mapPath(v), W=cv.clientWidth||fallback
 // a flight path between two points, bowed a little like the routes in an airline magazine
 function flight(x,a,b){ const dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy), s=dx<0?-1:1, h=Math.min(.22*d,90); x.beginPath(); x.moveTo(a[0],a[1]); x.quadraticCurveTo((a[0]+b[0])/2+(d?dy/d*h*s:0),(a[1]+b[1])/2-(d?dx/d*h*s:0),b[0],b[1]); x.stroke(); }
 
+// one pin for each place, for the family collections, where many pictures share a town. Tapping it opens the next picture from there
+function pinsByPlace(st,stateOf,legs,only){ const by=new Map();
+  st.forEach((s,i)=>{ if(!s.at||(only>=0&&legs[i]!==only)) return; const k=legs[i]+'|'+s.pin, q=stateOf(s,i);
+    if(!by.has(k)) by.set(k,{s:{id:s.id,at:s.at,short:s.pin},k:legs[i],st:{n:0,done:true,open:false,next:false},todo:false});
+    const p=by.get(k), t=p.st; t.n++; t.done=t.done&&q.done; t.open=t.open||q.open; t.next=t.next||q.next; if(q.open&&!q.done&&!p.todo){ p.todo=true; p.s.id=s.id; } });
+  return [...by.values()]; }
+
 // draws the map into cv and returns where each pin ended up, for tapping. only: a leg's number, or -1 for the whole journey
-function drawJourneyMap(cv,st,stateOf,only=-1){
-  const all=only<0, {W,H,x,land,P,m}=mapSetup(cv,all?'all':LEGS[only].view,340), legs=legOfStops(st);
+// stops are numbered and joined by flights; with byPlace a pin is a place, and its number is how many pictures are from there
+function drawJourneyMap(cv,st,stateOf,only=-1,L=LEGS,byPlace=false){
+  const all=only<0, {W,H,x,land,P,m}=mapSetup(cv,all?'all':L[only].view,340), legs=legOfStops(st,L);
   const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#2d7393'); g.addColorStop(1,'#1c4c69'); x.fillStyle=g; x.fillRect(0,0,W,H);
   x.strokeStyle='#ffffff12'; x.lineWidth=1.2;
   for(let y=14;y<H;y+=18){ x.beginPath(); for(let px=0;px<=W;px+=8){ const py=y+Math.sin(px*.05+y)*2.2; px?x.lineTo(px,py):x.moveTo(px,py); } x.stroke(); }
@@ -43,7 +51,7 @@ function drawJourneyMap(cv,st,stateOf,only=-1){
   const ls=Math.max(10,Math.min(14,W/32)), font=(sz,st)=>`${st} ${sz}px Nunito,sans-serif`;
   // pins start at the real spot, then nudge apart where places crowd together
   const R=all?Math.max(4.5,Math.min(7,W/80)):Math.max(10,Math.min(13,W/30));
-  let pins=st.map((s,i)=>{ const [ax,ay]=P(s.at); return {s,i,ax,ay,x:ax,y:ay,k:legs[i],e:LEGS[legs[i]],st:stateOf(s,i)}; });
+  let pins=(byPlace?pinsByPlace(st,stateOf,legs,only):st.map((s,i)=>({s,i,k:legs[i],st:stateOf(s,i)}))).map(p=>{ const [ax,ay]=P(p.s.at); return {...p,ax,ay,x:ax,y:ay,e:L[p.k]}; });
   const before=!all&&pins[pins.findIndex(p=>p.k===only)-1]; if(!all) pins=pins.filter(p=>p.k===only);
   const gap=R*2+(all?.5:4);
   for(let it=0;it<140;it++){
@@ -55,13 +63,13 @@ function drawJourneyMap(cv,st,stateOf,only=-1){
   x.textBaseline='middle'; x.textAlign='left'; x.font=font(ls*.95,'800');
   if(!all) pins.forEach(p=>{ const t=p.s.short, w=x.measureText(t).width, h=ls*1.1, o=wide(p)+5, at=[[p.x+o,p.y],[p.x-o-w,p.y],[p.x-w/2,p.y-o-h*.3],[p.x-w/2,p.y+o+h*.3],[p.x+o*.7,p.y-o],[p.x+o*.7,p.y+o],[p.x-o*.7-w,p.y-o],[p.x-o*.7-w,p.y+o],[p.x-o-w,p.y-h*.8],[p.x-o-w,p.y+h*.8],[p.x+o,p.y-h*.8],[p.x+o,p.y+h*.8],[Math.max(5,Math.min(W-w-5,p.x-w/2)),p.y-o-h*.3],[Math.max(5,Math.min(W-w-5,p.x-w/2)),p.y+o+h*.3]];
     const f=at.find(([a,b])=>!hit([a,b-h/2,a+w,b+h/2])); if(!f) return; boxes.push([f[0],f[1]-h/2,f[0]+w,f[1]+h/2]); names.push([t,...f]); });
-  (all?ALLNAMES:LEGS[only].names).forEach(([t,la,lo,kind])=>{ const [a,b]=P([la,lo]), sz=kind==='sea'?ls*.92:kind==='big'?ls*1.2:ls*.78; x.font=font(sz,kind==='sea'?'italic 600':'800'); const w=x.measureText(t).width;
+  (all?ALLNAMES:L[only].names).forEach(([t,la,lo,kind])=>{ const [a,b]=P([la,lo]), sz=kind==='sea'?ls*.92:kind==='big'?ls*1.2:ls*.78; x.font=font(sz,kind==='sea'?'italic 600':'800'); const w=x.measureText(t).width;
     if(hit([a-w/2,b-sz*.5,a+w/2,b+sz*.5])) return; x.fillStyle=kind==='sea'?'#cfe6f2b0':kind==='big'?'#3d5a2a80':'#e3ead2a0'; x.fillText(t,a-w/2,b); });
   x.textBaseline='alphabetic';
   // the route, dashed: arriving from the leg before, then stop to stop
   x.setLineDash(all?[3,3]:[5,4]); x.lineWidth=all?1.4:2; x.strokeStyle='#fff8ecb0';
-  if(before) flight(x,[before.ax,before.ay],[pins[0].x,pins[0].y]);
-  for(let i=1;i<pins.length;i++) flight(x,[pins[i-1].x,pins[i-1].y],[pins[i].x,pins[i].y]);
+  if(before&&!byPlace) flight(x,[before.ax,before.ay],[pins[0].x,pins[0].y]);
+  if(!byPlace) for(let i=1;i<pins.length;i++) flight(x,[pins[i-1].x,pins[i-1].y],[pins[i].x,pins[i].y]);
   x.setLineDash([]);
   // leader lines back to the real spot for pins that had to move
   if(!all) pins.forEach(p=>{ if(Math.hypot(p.x-p.ax,p.y-p.ay)<R*.7) return; x.strokeStyle='#fff8eccc'; x.lineWidth=1.2; x.beginPath(); x.moveTo(p.ax,p.ay); x.lineTo(p.x,p.y); x.stroke();
@@ -73,7 +81,7 @@ function drawJourneyMap(cv,st,stateOf,only=-1){
     x.fillStyle=done||all?p.e.c:open?'#fff8ec':'#d9cbb6'; x.fill(); x.strokeStyle=done||all?'#fff8ec':open?p.e.c:'#8a6340'; x.lineWidth=all?1.2:2.2; x.stroke();
     if(all) return;
     if(done){ x.strokeStyle='#fff'; x.lineWidth=2.4; x.lineCap='round'; x.beginPath(); x.moveTo(p.x-R*.42,p.y+R*.02); x.lineTo(p.x-R*.1,p.y+R*.34); x.lineTo(p.x+R*.44,p.y-R*.3); x.stroke(); x.lineCap='butt'; }
-    else { x.fillStyle=open?p.e.c:'#5e4c3d'; const tri=p.e.shape==='triangle'; x.font=`600 ${Math.round(R*(tri?.9:p.i>=9?1.05:1.2))}px Fredoka,sans-serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(p.i+1,p.x,p.y+(tri?R*.3:.5)); x.textBaseline='alphabetic'; } });
+    else { x.fillStyle=open?p.e.c:'#5e4c3d'; const tri=p.e.shape==='triangle'; x.font=`600 ${Math.round(R*(tri?.9:p.i>=9?1.05:1.2))}px Fredoka,sans-serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(p.st.n||p.i+1,p.x,p.y+(tri?R*.3:.5)); x.textBaseline='alphabetic'; } });
   x.font=font(ls*.95,'800'); x.textAlign='left'; x.textBaseline='middle'; x.lineJoin='round'; x.lineWidth=3.4; x.strokeStyle='#16303fd9'; x.fillStyle='#fff8ec';
   names.forEach(([t,a,b])=>{ x.strokeText(t,a,b); x.fillText(t,a,b); }); x.textBaseline='alphabetic';
   return pins.map(p=>({id:p.s.id,leg:p.k,x:p.x,y:p.y,r:R+(all?14:7)}));
