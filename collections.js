@@ -15,7 +15,7 @@ const Family=(()=>{
   const SAVED='puzzlebox-adventures-family', STORE='pbadventures-family', DIR='photos/family/', S=window.crypto&&crypto.subtle, enc=new TextEncoder();
   const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), to64=u=>btoa(String.fromCharCode(...u));
   const unseal=async(key,u,name)=>new Uint8Array(await S.decrypt({name:'AES-GCM',iv:u.subarray(0,12),additionalData:enc.encode(name)},key,u.subarray(12)));
-  let key=null, names=null, opening=null;
+  let key=null, names=null, opening=null, films={}; const reels={};
   // files are kept, still scrambled, in a store of their own, so they work offline and survive updates of the game
   const bytes=async name=>{ const url=new URL(DIR+name,location.href).href, box=window.caches?await caches.open(STORE).catch(()=>null):null;
     let r=box&&await box.match(url); if(!r){ r=await fetch(url); if(!r.ok) throw new Error('Could not load '+name); if(box) await box.put(url,r.clone()).catch(()=>{}); }
@@ -26,16 +26,22 @@ const Family=(()=>{
     for(const q of await b.keys()){ if(q.url.startsWith(dir)) continue; const r=await b.match(q), to=dir+q.url.split('/').pop(); if(r&&!await b.match(to)) await b.put(to,r); await b.delete(q); } }
   async function load(raw){ await adopt().catch(()=>{}); const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']), keep=new Set();
     const unpack=async(id,f)=>{ const u=await unseal(k,await bytes(f.pack),f.pack), n=new DataView(u.buffer,u.byteOffset).getUint32(0,true); keep.add(f.pack); return [id,JSON.parse(new TextDecoder().decode(u.subarray(4,4+n))),u.subarray(4+n)]; };
-    const [[,own,ownThumbs],...packs]=await Promise.all([unpack('world',FAMILY.world),...Object.entries(FAMILY.sets).map(([id,f])=>unpack(id,f))]);
+    // the list of moving photos is an extra: without it the photos still open
+    const [live,[,own,ownThumbs],...packs]=await Promise.all([FAMILY.live?unpack('live',FAMILY.live).catch(()=>null):null,unpack('world',FAMILY.world),...Object.entries(FAMILY.sets).map(([id,f])=>unpack(id,f))]);
     key=k; packs.forEach(([id,d,thumbs])=>{ const c=colById(id); c.legs=d.legs; c.cover=d.cover; d.stops.forEach(s=>keep.add(s.file));
       Art.addFamily(id,d.stops,s=>new Blob([thumbs.subarray(s.t[0],s.t[0]+s.t[1])],{type:'image/webp'}),s=>picture(s.file)); });
     // our own photos of the stops on Around the world
     own.stops.forEach(({file,t,...o})=>{ keep.add(file); Art.swapIn(o,new Blob([ownThumbs.subarray(t[0],t[0]+t[1])],{type:'image/webp'}),()=>picture(file)); });
-    names=keep; tidy(); }
+    films=live?live[1]:{}; Object.values(films).forEach(f=>keep.add(f.file));
+    names=keep; if(live||!FAMILY.live) tidy(); }
   // drop saved copies of pictures that are no longer in the game
   const tidy=()=>window.caches&&caches.open(STORE).then(async b=>{ for(const q of await b.keys()) if(!names.has(q.url.split('/').pop())) b.delete(q); }).catch(()=>{});
+  // the few seconds of video that came with a Live Photo, as an address a <video> can play. Nothing if the picture has none
+  const film=async id=>{ const f=key&&films[id]; if(!f) return null;
+    return reels[id]=reels[id]||bytes(f.file).then(async u=>URL.createObjectURL(new Blob([await unseal(key,u,f.file)],{type:'video/mp4'}))).catch(e=>{ delete reels[id]; throw e; }); };
   const saved=()=>{ try{ return localStorage.getItem(SAVED); }catch(_){ return null; } };
   return {
+    film, hasFilm:id=>!!(key&&films[id]),
     get ready(){ return !!key; }, get known(){ return !!saved(); },
     // true: opened. false: wrong password. An error means the pictures could not be fetched
     async open(words){ if(!S) throw new Error('no crypto'); words=words.toLowerCase().replace(/[^a-z]+/g,' ').trim(); if(!words) return false; let raw;

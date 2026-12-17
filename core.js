@@ -154,6 +154,7 @@ async function play(sid,n,rot,from){
   if(!prof.seen){ hint('Drag a piece out of the box, or tap one to tip it onto the table',6000); prof.seen=true; }
   else if(n>BIG&&!sv) hint(`A big one! Tip pieces out ${TIP} at a time, and pinch to zoom in and sort them`,6000);
   else if(rot) hint('Turning pieces: tap a piece to turn it',4500); else hint('');
+  Family.film(sid).catch(()=>{}); // fetched now, so a moving photo is ready by the time the puzzle is finished
   save();
 }
 let hintT=0;
