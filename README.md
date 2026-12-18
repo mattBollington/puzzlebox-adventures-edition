@@ -1,6 +1,6 @@
 # Puzzle Box: Marzena Edition
 
-A journey around the world in 35 jigsaws, on a walnut table in your browser. Drag pieces out of the box, pinch to zoom, join pieces together and snap them onto the board, from 12 pieces up to 1,000. Awards, gentle wooden click sounds and colour-blind friendly picture modes.
+A journey around the world in 38 jigsaws, on a walnut table in your browser. Drag pieces out of the box, pinch to zoom, join pieces together and snap them onto the board, from 12 pieces up to 1,000. Awards, gentle wooden click sounds and colour-blind friendly picture modes.
 
 - **Around the world:** starts in Kcynia in Poland, then Milton Keynes, Paris, Cornwall, Italy, the Canaries, the Tatra mountains, Thailand, Iceland, Egypt, Portugal, Mount Snowdon in Wales, the Maldives, Bali and the dragon islands, and ends on Fuerteventura. Finish a stop at any size to open the next one.
 - **Four family collections** open as you level up. Their pictures and words are private: they are stored encrypted here, and the game asks for a password before it can show them. The same password swaps in our own photos at some of the stops, and some of those move when you touch and hold them.
@@ -44,6 +44,9 @@ Every photograph in Around the world is free to share, from Wikimedia Commons or
 | Albufeira | [Praia do Peneco, Albufeira](https://commons.wikimedia.org/wiki/File:Praia_do_Peneco_-_Albufeira_-_Portugal_%283814085727%29.jpg) | Vitor Oliveira | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | Mount Snowdon | [Snowdon (Yr Wyddfa), Eryri](https://commons.wikimedia.org/wiki/File:Yr_Wyddfa_towards_Llyn_Llydaw_Crib_Goch_2019_01.jpg) | Julian Herzog | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | The Maldives | [The Maldives](https://commons.wikimedia.org/wiki/File:Felidhoo,_Maldives_%28Unsplash%29.jpg) | Ahmed Saffu | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| Ari Atoll | [Vakarufalhi, South Ari Atoll](https://commons.wikimedia.org/wiki/File:Maldives-Vakarufalhi.JPG) | Civvi | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| A dhoni at sea | [A dhoni in the Maldives](https://commons.wikimedia.org/wiki/File:Dhoni_Sailboat_in_the_Maldives_6968.jpg) | Nevit Dilmen (talk) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Reef sharks | [Huvahendhoo, South Ari Atoll](https://commons.wikimedia.org/wiki/File:Reef_sharks_in_Huvahendhoo.jpg) | Bapak Alex | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Ubud | [Tegallalang, near Ubud, Bali](https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | Melasti Beach | [Melasti Beach, Ungasan, Bali](https://commons.wikimedia.org/wiki/File:Melasti_Beach_side_view.jpg) | Dare2Leap | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Mount Batur | Mount Batur, Bali | Our own photo | Please don't reuse |

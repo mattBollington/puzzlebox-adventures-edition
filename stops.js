@@ -1,4 +1,4 @@
-// The journey: 35 stops in travelling order, split into 9 legs. Photographers and licences are in credits.js,
+// The journey: 38 stops in travelling order, split into 9 legs. Photographers and licences are in credits.js,
 // which is made by the photo script, so this file only holds the words and the places.
 // The other collections are in collections.js.
 
@@ -134,6 +134,18 @@ const STOPS=[
     "It has 1,192 coral islands, in 26 rings called atolls.",
     "The word atoll comes from Dhivehi, the language of the Maldives."]},
 
+  {id:'ari',name:'Ari Atoll',short:'Ari Atoll',at:[3.55,72.9],place:'Vakarufalhi, South Ari Atoll',country:'Maldives',about:'A little island in its own lagoon',facts:[
+    "An atoll is a ring of coral reef around a lagoon, with small coral islands along the rim.",
+    "Ari Atoll is one of the biggest atolls in the Maldives, about half an hour west of the capital, Malé, by seaplane.",
+    "Divers often meet whale sharks, the biggest fish in the sea, near Maamigili in South Ari Atoll. One is on the Maldives' 1,000 rufiyaa banknote."]},
+  {id:'dhoni',name:'A dhoni at sea',short:'Dhoni',at:[3.47,72.87],place:'A dhoni in the Maldives',country:'Maldives',about:'A dhoni under sail',facts:[
+    "Fishing is the Maldives' second biggest industry, and tuna is the most important catch, above all skipjack.",
+    "Most tuna here is still caught with a pole and line, a traditional way of fishing that helps keep the tuna stocks healthy.",
+    "The fishermen set out in their dhoni boats at the start of the day, and first catch small live fish to use as bait."]},
+  {id:'sharks',name:'Reef sharks',short:'Sharks',at:[3.48,72.79],place:'Huvahendhoo, South Ari Atoll',country:'Maldives',about:'Reef sharks in the shallows after dark',facts:[
+    "In March 2010 the Maldives made its waters a shark sanctuary, the second country to do so after Palau. Fishing boats may not go after sharks.",
+    "One of the commonest sharks on these reefs is the blacktip reef shark, named after the black tips on its fins. It likes shallow water.",
+    "Its pups roam in groups over the sandy shallows at high tide. They are shy, and seldom a danger to people."]},
   {id:'ubud',name:'Ubud',short:'Ubud',at:[-8.432,115.279],place:'Tegallalang, near Ubud, Bali',country:'Indonesia',about:'The rice terraces at Tegallalang',facts:[
     "Ubud gets its name from ubad, the Balinese word for medicine, because healing herbs grew here.",
     "Bali's farmers have shared water for their rice terraces since the 9th century, through a system called subak.",
