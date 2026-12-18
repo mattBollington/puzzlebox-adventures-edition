@@ -2,7 +2,7 @@
 // other games share this web address, so this one only ever clears its own old copies.
 // The full-size photographs are cached the first time each puzzle is played.
 // The family pictures look after themselves: collections.js keeps them, still scrambled, in pbadventures-family.
-const VERSION = 'pbadventures-20261218071403';
+const VERSION = 'pbadventures-20261218073148';
 const ASSETS = [
   './', 'index.html', 'credits.js', 'art.js', 'stops.js', 'mapdata.js', 'map.js', 'family.js', 'collections.js',
   'postcards.js', 'engine.js', 'core.js', 'ui.js', 'manifest.webmanifest', 'fonts/fonts.css',
